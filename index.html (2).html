@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>AlltoolME - All Tool One Place</title>
+  <meta name="description" content="AlltoolME - All Tool One Place. 750+ free tools and apps across 15 categories with typo-tolerant search and instant AI guide." />
+
+  <style>
+    :root {
+      --bg-navy: #090d16;
+      --bg-card: #111827;
+      --bg-elevated: #182236;
+      --bg-input: #0d1322;
+      --border-line: #24324a;
+      --yellow: #facc15;
+      --yellow-hover: #fde047;
+      --green: #22c55e;
+      --green-hover: #4ade80;
+      --blue: #2563eb;
+      --blue-hover: #3b82f6;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --danger: #ef4444;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    body.compact-cards .tool-card {
+      padding: 11px 13px;
+      border-radius: 14px;
+    }
+
+    body.compact-cards .tool-name {
+      font-size: 1rem;
+    }
+
+    body.compact-cards .tool-desc {
+      margin-bottom: 4px;
+      font-size: 0.81rem;
+    }
+
+    body.hide-source-labels .tool-source {
+      display: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Toast Banner */
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 400;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-banner.hidden {
+      opacity: 0;
+      transform: translate(-50%, -10px);
+      visibility: hidden;
+    }
+    .toast-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      border: 1px solid #fef08a;
+      max-width: 92vw;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px 96px;
+    }
+
+    /* Header */
+    .top-header {
+      margin-bottom: 14px;
+    }
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 2px solid var(--yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .brand-mark-letter {
+      color: var(--yellow);
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .brand-mark-sub {
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: 0.52rem;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .brand-title .accent {
+      color: var(--yellow);
+    }
+    .brand-tagline {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-wa {
+      background: var(--green);
+      color: #052e16;
+    }
+    .btn-wa:hover {
+      background: var(--green-hover);
+    }
+    .btn-share {
+      background: #15803d;
+      color: #ffffff;
+    }
+    .btn-share:hover {
+      background: #16a34a;
+    }
+    .btn-add {
+      background: var(--bg-card);
+      color: var(--yellow);
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .btn-add:hover {
+      background: var(--bg-elevated);
+    }
+    .btn-ai {
+      background: var(--yellow);
+      color: #090d16;
+      font-weight: 800;
+    }
+    .btn-ai:hover {
+      background: var(--yellow-hover);
+    }
+    .btn-settings {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-line);
+    }
+    .btn-settings:hover {
+      background: var(--bg-elevated);
+    }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-color: var(--border-line);
+    }
+    .btn-secondary:hover {
+      border-color: var(--yellow);
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #ef4444;
+    }
+
+    .mini-btn {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-line);
+      background: var(--bg-input);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .mini-btn:hover {
+      border-color: var(--yellow);
+    }
+    .mini-btn.yellow {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: var(--yellow);
+    }
+
+    /* Status & Counter Strip */
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .showing-counter {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+    .stats-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Search Section */
+    .search-wrap {
+      margin-bottom: 14px;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      flex: 1;
+      min-height: 48px;
+      padding: 12px 42px 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--yellow);
+    }
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+    .clear-input-btn {
+      position: absolute;
+      right: 82px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--yellow);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .search-btn:hover {
+      background: var(--yellow-hover);
+    }
+    .search-hint {
+      margin: 6px 2px 0;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    /* Category Chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      min-height: 36px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--yellow);
+    }
+    .chip.active {
+      background: var(--yellow);
+      color: #090d16;
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+    .pill-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--yellow);
+      border: 1px solid var(--border-line);
+    }
+
+    /* Tool Cards */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .tool-card.top-match {
+      border: 2px solid var(--yellow);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.08) 0%, var(--bg-card) 48%);
+    }
+    .tool-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge-rank {
+      background: var(--yellow);
+      color: #090d16;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .badge-cat {
+      background: rgba(59, 130, 246, 0.16);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge-custom {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .fav-toggle {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--text-dim);
+    }
+    .fav-toggle.active {
+      color: #f43f5e;
+    }
+
+    .tool-name {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .tool-desc {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    .tool-source {
+      margin: 0 0 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+    .tool-footer {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .launch-btn {
+      flex: 1;
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .launch-btn.playstore {
+      background: var(--green);
+      color: #052e16;
+    }
+    .launch-btn.playstore:hover {
+      background: var(--green-hover);
+    }
+    .launch-btn.official {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .launch-btn.official:hover {
+      background: var(--blue-hover);
+    }
+    .ai-info-btn {
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ai-info-btn:hover {
+      background: var(--yellow);
+      color: #090d16;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 18px;
+      margin-top: 12px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 300;
+    }
+    .modal-overlay.hidden {
+      display: none;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-btn:hover {
+      border-color: var(--yellow);
+    }
+
+    /* 3-Button Share Grid */
+    .share-three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 440px) {
+      .share-three-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .share-app-btn {
+      min-height: 46px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Profile Banner & Forms */
+    .profile-box {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .unlocked-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+    .field-group {
+      margin-bottom: 11px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .field-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field-input:focus {
+      border-color: var(--yellow);
+    }
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 500px) {
+      .field-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .error-text {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    /* 9:16 AI Assistant Modal */
+    .ai-frame-916 {
+      width: 100%;
+      max-width: 400px;
+      height: min(92dvh, 740px);
+      aspect-ratio: 9 / 16;
+      background: var(--bg-card);
+      border: 2px solid var(--yellow);
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .ai-header {
+      padding: 11px 12px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ai-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .ai-sub {
+      margin: 1px 0 0;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+    .ai-prompts {
+      padding: 8px 10px;
+      background: var(--bg-navy);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .ai-prompt-chip {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-line);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .ai-prompt-chip:hover {
+      border-color: var(--yellow);
+    }
+    .ai-chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      max-width: 85%;
+      background: var(--yellow);
+      color: #090d16;
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 9px 12px;
+      border-radius: 16px 16px 4px 16px;
+    }
+    .bubble-bot {
+      align-self: flex-start;
+      max-width: 92%;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-line);
+      font-size: 0.83rem;
+      padding: 10px 12px;
+      border-radius: 16px 16px 16px 4px;
+    }
+    .ai-form {
+      padding: 10px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ai-input {
+      flex: 1;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .ai-input:focus {
+      border-color: var(--yellow);
+    }
+
+    /* Launcher Modal */
+    .url-preview-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      word-break: break-all;
+      margin: 10px 0 12px;
+    }
+    .launcher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .preview-box {
+      margin-top: 10px;
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-input);
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+    .preview-iframe {
+      width: 100%;
+      height: 240px;
+      border: none;
+      display: block;
+      background: #0f172a;
+    }
+
+    /* Settings Rows */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-line);
+      margin-bottom: 10px;
+    }
+    .setting-row.stack {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .setting-name {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .setting-desc {
+      margin: 2px 0 0;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite">
+    <div class="toast-pill">
+      <span>✓</span>
+      <span id="toastText">Ready</span>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="container">
+    <header class="top-header">
+      <button id="homeResetBtn" type="button" class="brand-btn" title="Reset AlltoolME view">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-letter">A</span>
+          <span class="brand-mark-sub">TOOL</span>
+        </div>
+        <div>
+          <h1 class="brand-title">Alltool<span class="accent">ME</span></h1>
+          <p class="brand-tagline">All Tool One Place</p>
+        </div>
+      </button>
+
+      <nav class="nav-actions" aria-label="Main navigation">
+        <button id="headerWaBtn" type="button" class="btn btn-wa">WhatsApp</button>
+        <button id="openShareModalBtn" type="button" class="btn btn-share">Share</button>
+        <button id="openAddModalBtn" type="button" class="btn btn-add">+ Add App</button>
+        <button id="openAiModalBtn" type="button" class="btn btn-ai">AI Assistant</button>
+        <button id="openSettingsModalBtn" type="button" class="btn btn-settings">Settings</button>
+      </nav>
+    </header>
+
+    <!-- Counter & Quick Actions -->
+    <section class="card-box stats-bar" aria-label="Catalog summary">
+      <div id="showingCounter" class="showing-counter">Showing 750 of 750 tools</div>
+      <div class="stats-right">
+        <button id="filterSavedBtn" type="button" class="mini-btn">
+          Saved (<span id="savedBadgeCount">0</span>)
+        </button>
+        <button id="quickAddLinkBtn" type="button" class="mini-btn yellow">
+          + Play Store / Website Link
+        </button>
+      </div>
+    </section>
+
+    <!-- Search Input -->
+    <section class="search-wrap" aria-label="Search tools">
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Search any tool, AI, VPN, UPI, coding, sarkari..."
+          class="search-input"
+        />
+        <button id="clearSearchBtn" type="button" class="clear-input-btn" style="display:none;" aria-label="Clear search">✕</button>
+        <button id="runSearchBtn" type="button" class="search-btn">Search</button>
+      </div>
+      <p class="search-hint">
+        Typo-tolerant search ranks the best match at #1 with a <strong>1/alltoolme</strong> badge.
+      </p>
+    </section>
+
+    <!-- Category Chips -->
+    <section id="categoryChips" class="chips-row" aria-label="Categories"></section>
+
+    <!-- Active Heading -->
+    <div class="section-header">
+      <h2 id="sectionHeading" class="section-heading">All Tools</h2>
+      <span id="sectionPill" class="pill-badge">750 tools</span>
+    </div>
+
+    <!-- Tool Cards -->
+    <main id="toolsContainer" class="tools-grid"></main>
+
+    <!-- Empty State -->
+    <div id="emptyBox" class="card-box empty-state" style="display:none;">
+      <p style="margin:0 0 6px;font-weight:800;font-size:1rem;">No matching tools found</p>
+      <p style="margin:0 0 14px;color:var(--text-dim);font-size:0.84rem;">Try another spelling or reset filters to view all tools.</p>
+      <button id="emptyResetBtn" type="button" class="btn btn-ai">Reset Search &amp; Category</button>
+    </div>
+  </div>
+
+  <!-- 1. SHARE MODAL (WhatsApp, Telegram, Instagram only) -->
+  <div id="shareModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="shareTitle" class="modal-title">Share AlltoolME</h3>
+        <button id="closeShareModalBtn" type="button" class="close-btn" aria-label="Close Share Modal">✕</button>
+      </div>
+      <p style="margin:0;font-size:0.84rem;color:var(--text-dim);">
+        Share AlltoolME directly via WhatsApp, Telegram, or Instagram.
+      </p>
+      <div class="share-three-grid">
+        <button id="shareWhatsAppBtn" type="button" class="share-app-btn" style="background:#22c55e;color:#052e16;">WhatsApp</button>
+        <button id="shareTelegramBtn" type="button" class="share-app-btn" style="background:#0ea5e9;color:#ffffff;">Telegram</button>
+        <button id="shareInstagramBtn" type="button" class="share-app-btn" style="background:#db2777;color:#ffffff;">Instagram</button>
+      </div>
+      <p id="shareFeedback" style="margin:10px 0 0;min-height:18px;font-size:0.78rem;font-weight:700;color:var(--yellow);"></p>
+    </div>
+  </div>
+
+  <!-- 2. ADD APP MODAL (Name + City + Gmail Gate + Unlimited Additions + Mailto Helper) -->
+  <div id="addAppModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="addModalTitle" class="modal-title">+ Add App / Tool</h3>
+        <button id="closeAddModalBtn" type="button" class="close-btn" aria-label="Close Add App Modal">✕</button>
+      </div>
+
+      <!-- Profile Gate (Shown when Name, City, or Gmail is not yet saved or user clicks Edit Profile) -->
+      <div id="profileGateBox" class="profile-box">
+        <p style="margin:0 0 4px;font-size:0.9rem;font-weight:800;color:var(--yellow);">
+          Contributor Profile Required (One-Time Setup)
+        </p>
+        <p style="margin:0 0 10px;font-size:0.78rem;color:var(--text-dim);">
+          Enter your Name, City, and Gmail once to unlock unlimited app additions on AlltoolME.
+        </p>
+        <div class="field-group">
+          <label for="profileNameInput" class="field-label">Full Name *</label>
+          <input id="profileNameInput" type="text" placeholder="Your full name" class="field-input" />
+        </div>
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="profileCityInput" class="field-label">City *</label>
+            <input id="profileCityInput" type="text" placeholder="e.g. Patna, Delhi, Mumbai" class="field-input" />
+          </div>
+          <div class="field-group">
+            <label for="profileGmailInput" class="field-label">Gmail Address *</label>
+            <input id="profileGmailInput" type="email" placeholder="yourname@gmail.com" class="field-input" />
+          </div>
+        </div>
+        <div id="profileError" class="error-text" style="display:none;"></div>
+        <button id="saveProfileBtn" type="button" class="btn btn-ai" style="width:100%;">
+          Save Profile &amp; Unlock Unlimited Add App
+        </button>
+      </div>
+
+      <!-- Unlocked Profile Summary -->
+      <div id="profileUnlockedBar" class="unlocked-banner" style="display:none;">
+        <div>
+          <strong style="color:#4ade80;">Unlimited Add Unlocked:</strong>
+          <span id="profileSummaryText"></span>
+        </div>
+        <button id="editProfileBtn" type="button" class="mini-btn yellow">Edit Profile</button>
+      </div>
+
+      <!-- Add App Form (Enabled once Name + City + Gmail profile is saved) -->
+      <form id="addAppForm" novalidate>
+        <div class="field-group">
+          <label for="toolNameInput" class="field-label">App / Tool Name *</label>
+          <input id="toolNameInput" type="text" placeholder="e.g. Notion, Pixellab, MyGov" class="field-input" />
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-group">
+            <label for="toolCategorySelect" class="field-label">Category *</label>
+            <select id="toolCategorySelect" class="field-input"></select>
+          </div>
+          <div class="field-group">
+            <label for="toolSourceSelect" class="field-label">Link Type *</label>
+            <select id="toolSourceSelect" class="field-input">
+              <option value="playstore">Play Store</option>
+              <option value="official">Official Web</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="toolUrlInput" class="field-label">Play Store or Official Website URL *</label>
+          <input id="toolUrlInput" type="url" placeholder="https://..." class="field-input" />
+        </div>
+
+        <div class="field-group">
+          <label for="toolDescInput" class="field-label">Short Description *</label>
+          <input id="toolDescInput" type="text" placeholder="What does this tool or app do?" class="field-input" />
+        </div>
+
+        <div id="addAppError" class="error-text" style="display:none;"></div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          <button id="publishAppBtn" type="submit" class="btn btn-ai" style="flex:1;min-width:160px;">
+            Add Tool Now (Unlimited)
+          </button>
+          <button id="sendMailtoBtn" type="button" class="btn btn-secondary">
+            Send Submission to My Gmail
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 9:16 AI ASSISTANT MODAL -->
+  <div id="aiModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="ai-frame-916">
+      <div class="ai-header">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <button id="aiBackBtn" type="button" class="mini-btn">← Back</button>
+          <div style="min-width:0;">
+            <h3 id="aiModalTitle" class="ai-title">AlltoolME AI Assistant</h3>
+            <p class="ai-sub">9:16 Instant Tool &amp; App Guide</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="aiLangBtn" type="button" class="mini-btn yellow">HI / EN</button>
+          <button id="closeAiModalBtn" type="button" class="close-btn" aria-label="Close AI Assistant">✕</button>
+        </div>
+      </div>
+
+      <div id="aiQuickChips" class="ai-prompts">
+        <button type="button" data-q="What does it do?" class="ai-prompt-chip">What does it do?</button>
+        <button type="button" data-q="How to use?" class="ai-prompt-chip">How to use?</button>
+        <button type="button" data-q="Play Store or Web?" class="ai-prompt-chip">Play Store or Web?</button>
+        <button type="button" data-q="Is it safe?" class="ai-prompt-chip">Is it safe?</button>
+      </div>
+
+      <div id="aiChatBox" class="ai-chat-body"></div>
+
+      <form id="aiChatForm" class="ai-form">
+        <input
+          id="aiQuestionInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Ask about this tool or any app..."
+          class="ai-input"
+        />
+        <button type="submit" class="btn btn-ai" style="min-height:38px;padding:7px 13px;">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. IN-APP LINK LAUNCHER MODAL -->
+  <div id="launcherModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="launcherTitle">
+    <div class="modal-card" style="border-color:var(--yellow);">
+      <div class="modal-header">
+        <div class="badge-group">
+          <span id="launcherSourceBadge" class="badge-cat">Play Store</span>
+          <h3 id="launcherTitle" class="modal-title">Open Tool</h3>
+        </div>
+        <button id="closeLauncherModalBtn" type="button" class="close-btn" aria-label="Close Link Launcher">✕</button>
+      </div>
+      <p style="margin:0;font-size:0.82rem;color:var(--text-dim);">
+        Use Open Link, Copy Link, or Preview below so WebViews never show "Links can't be opened here".
+      </p>
+      <div id="launcherUrlDisplay" class="url-preview-box">https://...</div>
+      <div class="launcher-actions">
+        <button id="launcherOpenBtn" type="button" class="btn btn-wa" style="flex:1;min-width:130px;">Open Link</button>
+        <button id="launcherCopyBtn" type="button" class="btn btn-ai" style="flex:1;min-width:120px;">Copy Link</button>
+      </div>
+      <div class="preview-box">
+        <div class="preview-bar">
+          <span>In-App Preview</span>
+          <button id="launcherPreviewBtn" type="button" class="mini-btn yellow">Toggle Preview</button>
+        </div>
+        <iframe id="launcherIframe" class="preview-iframe" title="Tool Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsTitle" class="modal-title">Settings</h3>
+        <button id="closeSettingsModalBtn" type="button" class="close-btn" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <p class="setting-name">Compact Cards View</p>
+          <p class="setting-desc">Show more tools per screen with tighter spacing</p>
+        </div>
+        <button id="toggleCompactBtn" type="button" class="mini-btn">Off</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <p class="setting-name">Show Play Store / Web Labels</p>
+          <p class="setting-desc">Display link source label on every tool card</p>
+        </div>
+        <button id="toggleSourceLabelsBtn" type="button" class="mini-btn yellow">On</button>
+      </div>
+
+      <div class="setting-row stack">
+        <div>
+          <p class="setting-name">Owner Gmail for Submission Drafts</p>
+          <p class="setting-desc">Used by "Send Submission to My Gmail" in Add App</p>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <input id="ownerGmailInput" type="email" placeholder="owner@gmail.com" class="field-input" style="flex:1;" />
+          <button id="saveOwnerGmailBtn" type="button" class="mini-btn yellow">Save</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <p class="setting-name">Reset Saved Profile &amp; Custom Apps</p>
+          <p class="setting-desc">Clears saved contributor profile and locally added tools</p>
+        </div>
+        <button id="resetCustomDataBtn" type="button" class="btn btn-danger" style="min-height:36px;padding:6px 12px;font-size:0.78rem;">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Customizable site owner Gmail placeholder (can also be updated inside Settings)
+      const ALLTOOLME_OWNER_GMAIL = "owner.alltoolme@gmail.com";
+
+      const CATEGORIES = [
+        "Shopping",
+        "AI Writing",
+        "AI Image / 3D",
+        "AI Video / Audio",
+        "VPN / Security",
+        "Social Media",
+        "Utilities",
+        "Coding & Dev",
+        "Study & Productivity",
+        "Maps & Media",
+        "Games & Emulators",
+        "Payments & UPI",
+        "Cloud & Office",
+        "Sarkari / Government",
+        "Health & Fitness"
+      ];
+
+      const ps = (pkg) => ["playstore", `https://play.google.com/store/apps/details?id=${pkg}`];
+      const web = (url) => ["official", url];
+
+      // 15 categories x 50 items = 750 tools
+      const CATALOG_DATA = {
+        "Shopping": [
+          ["Amazon", "Online shopping store, fast delivery & daily deals.", ...ps("in.amazon.mShop.android.shopping")],
+          ["Flipkart", "Electronics, fashion, appliances & everyday essentials.", ...ps("com.flipkart.android")],
+          ["Meesho", "Budget online shopping & reseller marketplace.", ...ps("com.meesho.supply")],
+          ["Myntra", "Trendy clothing, footwear & lifestyle fashion.", ...ps("com.myntra.android")],
+          ["AJIO", "Curated fashion, streetwear & brand collections.", ...ps("com.ril.ajio")],
+          ["Nykaa", "Beauty, skincare, makeup & wellness store.", ...ps("com.fsn.nykaa")],
+          ["Blinkit", "Ultra-fast grocery & daily essentials delivery.", ...ps("com.grofers.customerapp")],
+          ["Zepto", "Quick commerce groceries, snacks & household items.", ...ps("com.zepto.android")],
+          ["BigBasket", "Fresh vegetables, pantry staples & grocery delivery.", ...ps("com.bigbasket.mobileapp")],
+          ["Swiggy Instamart", "Instant grocery & convenience delivery.", ...ps("in.swiggy.android")],
+          ["JioMart", "Groceries, fashion, electronics & home shopping.", ...ps("com.jpl.jiomart")],
+          ["Shopsy", "Low-budget online shopping app.", ...ps("com.shopsy.android")],
+          ["Snapdeal", "Value shopping across fashion & home goods.", ...ps("com.snapdeal.main")],
+          ["Tata CLiQ", "Brands, fashion & luxury online shopping.", ...ps("com.tul.tatacliq")],
+          ["Tata Neu", "Super app for shopping, flights, bills & rewards.", ...ps("com.tatadigital.tcp")],
+          ["Purplle", "Beauty products, salon essentials & skincare.", ...ps("com.manash.purplle")],
+          ["FirstCry", "Baby care, toys & kids clothing store.", ...ps("com.firstcry.android")],
+          ["Lenskart", "Eyeglasses, sunglasses & contact lenses.", ...ps("com.lenskart.app")],
+          ["LimeRoad", "Affordable fashion, accessories & home decor.", ...ps("com.limeroad")],
+          ["Urbanic", "Trendy women's fashion & clothing store.", ...ps("com.urbanic")],
+          ["Bewakoof", "Graphic tees, street fashion & pop-culture merch.", ...ps("com.bewakoof.bewakoof")],
+          ["Pepperfry", "Furniture, home decor & modular interiors.", ...ps("com.pepperfry.android")],
+          ["IKEA", "Home furniture, decor & smart living store.", ...web("https://www.ikea.com/")],
+          ["H&M", "Fashion, basics & seasonal clothing store.", ...ps("com.hm.goe")],
+          ["ZARA", "Contemporary fashion & apparel store.", ...ps("com.inditex.zara")],
+          ["Croma", "Electronics, gadgets, laptops & appliances.", ...ps("com.infiniti.retail.croma")],
+          ["Reliance Digital", "Consumer electronics, smartphones & appliances.", ...ps("com.reliancedigital.app")],
+          ["boAt Store", "Audio gear, smartwatches & wearable accessories.", ...ps("com.boatlifestyle.app")],
+          ["Mamaearth", "Skincare, haircare & personal care products.", ...ps("com.honasa.mamaearth")],
+          ["OLX", "Buy and sell pre-owned items, bikes & electronics.", ...ps("com.olx.southasia")],
+          ["Decathlon", "Sports equipment, outdoor gear & activewear.", ...ps("com.decathlon.app")],
+          ["Nike", "Athletic footwear, sportswear & running gear.", ...ps("com.nike.omega")],
+          ["Adidas", "Sports shoes, training gear & casual wear.", ...ps("com.adidas.app")],
+          ["Puma", "Sportswear, sneakers & lifestyle apparel.", ...ps("com.puma.mobile")],
+          ["Levi's", "Denim jeans, jackets & everyday apparel.", ...ps("com.levi.app")],
+          ["Fabindia", "Ethnic wear, handloom & home textiles.", ...ps("com.fabindia.android")],
+          ["Westside", "Fashion, beauty & home lifestyle store.", ...ps("com.trent.westside")],
+          ["Pantaloons", "Family fashion & casual apparel store.", ...ps("com.pantaloons.app")],
+          ["Max Fashion", "Affordable family clothing & accessories.", ...ps("com.maxfashion.app")],
+          ["Shoppers Stop", "Department store for fashion, beauty & watches.", ...ps("com.shoppersstop")],
+          ["Lifestyle", "Apparel, footwear, bags & beauty shopping.", ...ps("com.landmarkgroup.lifestyle")],
+          ["Vijay Sales", "Home appliances, TVs, mobiles & electronics.", ...ps("com.vijaysales.app")],
+          ["Apple Store", "Official Apple hardware, accessories & support.", ...web("https://www.apple.com/store")],
+          ["Samsung Shop", "Samsung Galaxy phones, TVs & home appliances.", ...ps("com.samsung.ecomm")],
+          ["OnePlus Store", "OnePlus smartphones, audio & accessories.", ...ps("com.oneplus.shopping")],
+          ["Mi Store", "Xiaomi & Redmi phones, smart TVs & IoT gear.", ...ps("com.mi.global.shop")],
+          ["Zomato", "Restaurant food delivery & dining discovery.", ...ps("com.application.zomato")],
+          ["Swiggy", "Food delivery, dining & quick local orders.", ...ps("in.swiggy.android")],
+          ["Domino's Pizza", "Pizza delivery, sides & online ordering.", ...ps("com.Dominos")],
+          ["McDonald's", "Burgers, meals, fries & quick-service orders.", ...ps("com.mcdonalds.app")]
+        ],
+        "AI Writing": [
+          ["ChatGPT", "Conversational AI assistant for writing, coding & brainstorming.", ...ps("com.openai.chatgpt")],
+          ["Claude", "AI assistant for thoughtful writing, analysis & coding.", ...web("https://claude.ai/")],
+          ["Google Gemini", "Google AI assistant for research, docs & multimodal tasks.", ...ps("com.google.android.apps.bard")],
+          ["Microsoft Copilot", "AI companion for productivity, search & content creation.", ...ps("com.microsoft.copilot")],
+          ["Perplexity AI", "Answer engine with live web citations & research.", ...ps("ai.perplexity.app.android")],
+          ["DeepSeek", "Reasoning and coding AI assistant.", ...ps("com.deepseek.chat")],
+          ["Grok", "Real-time AI assistant with fast reasoning.", ...web("https://grok.com/")],
+          ["Meta AI", "AI assistant across messaging & web tasks.", ...web("https://www.meta.ai/")],
+          ["Mistral Le Chat", "Fast European AI assistant & chat models.", ...web("https://chat.mistral.ai/")],
+          ["Poe", "Access multiple AI models in one chat interface.", ...ps("com.quora.poe")],
+          ["Grammarly", "Grammar, tone, clarity & writing assistant.", ...ps("com.grammarly.android.keyboard")],
+          ["QuillBot", "AI paraphrasing, summarizer & grammar tool.", ...web("https://quillbot.com/")],
+          ["Jasper", "Marketing copywriting & brand content platform.", ...web("https://www.jasper.ai/")],
+          ["Copy.ai", "AI copy generation & go-to-market workflows.", ...web("https://www.copy.ai/")],
+          ["Writesonic", "SEO articles, ads & AI writing suite.", ...web("https://writesonic.com/")],
+          ["Rytr", "Fast AI writing assistant for short & long copy.", ...web("https://rytr.me/")],
+          ["Notion AI", "AI writing, notes summarization & workspace help.", ...ps("notion.id")],
+          ["Sudowrite", "Creative fiction writing & story brainstorming AI.", ...web("https://www.sudowrite.com/")],
+          ["Wordtune", "Rewrite sentences for tone, length & clarity.", ...web("https://www.wordtune.com/")],
+          ["Surfer SEO", "Content optimization & on-page SEO assistant.", ...web("https://surferseo.com/")],
+          ["Frase", "AI content research, briefs & SEO writing.", ...web("https://www.frase.io/")],
+          ["Scalenut", "SEO blog planning & AI content creation.", ...web("https://www.scalenut.com/")],
+          ["Anyword", "Performance-driven marketing & ad copy AI.", ...web("https://anyword.com/")],
+          ["HyperWrite", "Personal AI writing & research assistant.", ...web("https://www.hyperwriteai.com/")],
+          ["ParagraphAI", "AI paragraph & email drafting helper.", ...ps("com.paragraphai.app")],
+          ["GravityWrite", "AI content templates for blogs, ads & social posts.", ...web("https://gravitywrite.com/")],
+          ["Writecream", "AI copywriting, cold outreach & voiceovers.", ...web("https://www.writecream.com/")],
+          ["Simplified", "AI copywriting, social posts & design workflows.", ...web("https://simplified.com/")],
+          ["Jenni AI", "Academic & research writing assistant.", ...web("https://jenni.ai/")],
+          ["Paperpal", "Scholarly grammar & academic manuscript editing.", ...web("https://paperpal.com/")],
+          ["ProWritingAid", "Style, grammar & readability checker for writers.", ...web("https://prowritingaid.com/")],
+          ["Writer", "Enterprise AI writing & brand governance.", ...web("https://writer.com/")],
+          ["Hypotenuse AI", "Product descriptions & e-commerce copy AI.", ...web("https://www.hypotenuse.ai/")],
+          ["ClosersCopy", "Sales copywriting & marketing frameworks AI.", ...web("https://www.closerscopy.com/")],
+          ["LongShot AI", "Fact-checked long-form blog & research AI.", ...web("https://www.longshot.ai/")],
+          ["KoalaWriter", "SEO-focused article generation with SERP data.", ...web("https://koala.sh/")],
+          ["GrowthBar", "AI blog outlines, keyword research & SEO writing.", ...web("https://www.growthbarseo.com/")],
+          ["Peppertype.ai", "Marketing copy & content generation tool.", ...web("https://www.peppertype.ai/")],
+          ["ContentShake AI", "Content ideas & SEO article drafting tool.", ...web("https://www.semrush.com/contentshake/")],
+          ["HubSpot AI Writer", "AI blog, landing page & email copy generator.", ...web("https://www.hubspot.com/artificial-intelligence")],
+          ["Canva Magic Write", "AI text generation inside Canva docs & designs.", ...ps("com.canva.editor")],
+          ["Novelcrafter", "Novel planning, codex & fiction writing workspace.", ...web("https://novelcrafter.com/")],
+          ["Squibler", "Story & script outlining and drafting studio.", ...web("https://www.squibler.io/")],
+          ["TextCortex", "AI writing, rewriting & browser companion.", ...web("https://textcortex.com/")],
+          ["DeepL Write", "AI writing improvement & phrasing refinements.", ...web("https://www.deepl.com/write")],
+          ["Hemingway Editor", "Highlight complex sentences & passive voice.", ...web("https://hemingwayapp.com/")],
+          ["LanguageTool", "Multilingual grammar, spelling & style checker.", ...ps("org.languagetool.android")],
+          ["Character.ai", "Interactive AI characters & roleplay chats.", ...ps("ai.character.app")],
+          ["Pi AI", "Supportive conversational AI companion.", ...ps("ai.inflection.pi")],
+          ["You.com", "AI search & research assistant.", ...web("https://you.com/")]
+        ],
+        "AI Image / 3D": [
+          ["Midjourney", "High-detail artistic AI image generation.", ...web("https://www.midjourney.com/")],
+          ["DALL-E 3", "AI image generator from text prompts.", ...web("https://openai.com/index/dall-e-3/")],
+          ["Adobe Firefly", "Generative AI for images, vectors & design.", ...web("https://firefly.adobe.com/")],
+          ["Leonardo AI", "Game assets, concept art & AI image creation.", ...ps("com.leonardoai.app")],
+          ["Ideogram", "AI image generator strong at clean typography & posters.", ...web("https://ideogram.ai/")],
+          ["Flux", "High-realism AI image generation models.", ...web("https://blackforestlabs.ai/")],
+          ["Stable Diffusion", "Customizable AI image generation ecosystem.", ...web("https://stability.ai/")],
+          ["Google Imagen", "High-fidelity text-to-image model by Google.", ...web("https://deepmind.google/technologies/imagen/")],
+          ["Microsoft Designer", "AI graphic design & image creator.", ...ps("com.microsoft.designer")],
+          ["Canva Magic Media", "Text-to-image & AI design inside Canva.", ...ps("com.canva.editor")],
+          ["Playground", "Online AI image creation & editing canvas.", ...web("https://playground.com/")],
+          ["SeaArt AI", "AI art generator & style community.", ...ps("com.seaart.app")],
+          ["NightCafe", "AI art creator with multiple neural styles.", ...ps("ai.nightcafe.creator")],
+          ["Tensor.art", "Cloud AI image generation & model hosting.", ...web("https://tensor.art/")],
+          ["Civitai", "Community hub for AI image models & checkpoints.", ...web("https://civitai.com/")],
+          ["Recraft AI", "Vector art, icons & brand illustration AI.", ...web("https://www.recraft.ai/")],
+          ["Freepik Pikaso", "Real-time AI drawing & image generation.", ...web("https://www.freepik.com/pikaso")],
+          ["Craiyon", "Free browser AI image generator.", ...web("https://www.craiyon.com/")],
+          ["Artbreeder", "Blend & evolve portraits, landscapes & art.", ...web("https://www.artbreeder.com/")],
+          ["Starryai", "AI art generator app with custom styles.", ...ps("com.starryai.app")],
+          ["Dream by WOMBO", "Fast AI art creation from text prompts.", ...ps("com.womboai.wombodream")],
+          ["Pixlr AI", "Online photo editor with AI generative tools.", ...ps("com.pixlr.express")],
+          ["Fotor AI", "Photo enhancement, collage & AI art tool.", ...ps("com.everimaging.photoeditor")],
+          ["Picsart AI", "Photo editing, background tools & AI effects.", ...ps("com.picsart.studio")],
+          ["Photoleap", "AI photo editor, blends & creative filters.", ...ps("com.lightricks.photoleap")],
+          ["Lensa AI", "Magic avatars & portrait retouching app.", ...ps("com.lensa.app")],
+          ["Krea AI", "Real-time AI image generation & upscaling.", ...web("https://www.krea.ai/")],
+          ["Magnific AI", "AI image upscaler & detail enhancer.", ...web("https://magnific.ai/")],
+          ["BlueWillow", "AI art & visual generation tool.", ...web("https://www.bluewillow.ai/")],
+          ["Lexica", "AI art search & prompt inspiration gallery.", ...web("https://lexica.art/")],
+          ["Mage.space", "Fast text-to-image generation in browser.", ...web("https://www.mage.space/")],
+          ["Getimg.ai", "AI image generation, outpainting & editing suite.", ...web("https://getimg.ai/")],
+          ["Perchance AI", "Customizable generators & AI image tools.", ...web("https://perchance.org/")],
+          ["DeepAI", "Simple AI image generator & creative APIs.", ...web("https://deepai.org/")],
+          ["Kittl AI", "AI logos, t-shirt designs & vector typography.", ...web("https://www.kittl.com/")],
+          ["Dzine", "AI design & visual editing workspace.", ...web("https://www.dzine.ai/")],
+          ["Shakker AI", "AI image generation & workflow platform.", ...web("https://www.shakker.ai/")],
+          ["DreamStudio", "Web interface for Stability AI models.", ...web("https://dreamstudio.ai/")],
+          ["PicLumen", "Free AI art & image generator.", ...web("https://www.piclumen.com/")],
+          ["Meshy AI", "Text-to-3D and image-to-3D model generator.", ...web("https://www.meshy.ai/")],
+          ["Luma Genie", "3D object generation powered by Luma AI.", ...web("https://lumalabs.ai/")],
+          ["Spline", "Interactive 3D web design & 3D tools.", ...web("https://spline.design/")],
+          ["Tripo AI", "Fast 3D asset creation from prompts or images.", ...web("https://www.tripo3d.ai/")],
+          ["Rodin 3D", "AI 3D model generation for creators & games.", ...web("https://hyper3d.ai/")],
+          ["Kaedim", "Convert 2D concept art into 3D models.", ...web("https://www.kaedim3d.com/")],
+          ["Masterpiece X", "AI 3D asset & character creation tool.", ...web("https://masterpiecex.com/")],
+          ["Blockade Labs", "360-degree AI skybox & environment generator.", ...web("https://www.blockadelabs.com/")],
+          ["Scenario", "Game-ready AI art & style-consistent assets.", ...web("https://www.scenario.com/")],
+          ["Photoroom", "Product photo background removal & studio edits.", ...ps("com.photoroom.app")],
+          ["Remove.bg", "Instant automatic image background remover.", ...ps("bg.remove.android")]
+        ],
+        "AI Video / Audio": [
+          ["Google Veo", "Generative AI video model for high-definition clips.", ...web("https://deepmind.google/technologies/veo/")],
+          ["Runway", "AI video generation & creative video tools.", ...web("https://runwayml.com/")],
+          ["Kling AI", "Realistic AI video generation from text & images.", ...web("https://klingai.com/")],
+          ["Luma Dream Machine", "Fast AI video creation from prompts & keyframes.", ...web("https://lumalabs.ai/dream-machine")],
+          ["Hailuo AI", "AI video generation from text & reference images.", ...web("https://hailuoai.video/")],
+          ["Pika", "AI video editor & idea-to-video generator.", ...web("https://pika.art/")],
+          ["Seedance", "AI video creation & motion generation platform.", ...web("https://seedance.ai/")],
+          ["OpenAI Sora", "Text-to-video generative AI model.", ...web("https://sora.com/")],
+          ["Adobe Firefly Video", "Generative AI video & motion tools by Adobe.", ...web("https://firefly.adobe.com/")],
+          ["HeyGen", "AI talking avatars & video translation.", ...web("https://www.heygen.com/")],
+          ["Synthesia", "AI presenter videos for training & business.", ...web("https://www.synthesia.io/")],
+          ["InVideo AI", "Turn scripts & ideas into ready-to-share videos.", ...ps("ai.invideo.app")],
+          ["Descript", "Edit audio and video like a text document.", ...web("https://www.descript.com/")],
+          ["VEED", "Online video editor with AI captions & subtitles.", ...web("https://www.veed.io/")],
+          ["Pictory", "Create short videos from scripts & articles.", ...web("https://pictory.ai/")],
+          ["Filmora", "Video editor with AI cutouts, audio & effects.", ...ps("com.wondershare.filmorago")],
+          ["OpusClip", "Turn long videos into viral short clips with AI.", ...web("https://www.opus.pro/")],
+          ["Captions", "AI captions, teleprompter & talking video tools.", ...ps("ai.captions.android")],
+          ["PixVerse", "AI video generator & creative effects.", ...ps("ai.pixverse.app")],
+          ["Vidu", "Text-to-video & character-consistent AI video.", ...web("https://www.vidu.com/")],
+          ["Vyond", "Animated explainer & business video studio.", ...web("https://www.vyond.com/")],
+          ["Fliki", "Text-to-video & realistic AI voiceovers.", ...web("https://fliki.ai/")],
+          ["Steve.ai", "AI animation & live video maker.", ...web("https://www.steve.ai/")],
+          ["Colossyan", "AI video learning & presenter avatars.", ...web("https://www.colossyan.com/")],
+          ["D-ID", "Animate portraits & create talking video avatars.", ...web("https://www.d-id.com/")],
+          ["Akool", "AI video translation, avatars & face tools.", ...web("https://akool.com/")],
+          ["ElevenLabs", "Lifelike AI voice synthesis, dubbing & sound effects.", ...web("https://elevenlabs.io/")],
+          ["Suno", "Create full songs & vocals from text prompts.", ...web("https://suno.com/")],
+          ["Udio", "AI music generation with lyrics & custom styles.", ...web("https://www.udio.com/")],
+          ["Murf AI", "Studio-quality AI voiceovers for videos & ads.", ...web("https://murf.ai/")],
+          ["PlayHT", "Realistic text-to-speech & conversational voices.", ...web("https://play.ht/")],
+          ["Fish Audio", "Expressive AI voice synthesis & audio tools.", ...web("https://fish.audio/")],
+          ["Speechify", "Text-to-speech reader for articles, PDFs & books.", ...ps("com.cliffweitzman.speechify2")],
+          ["Resemble AI", "AI voice cloning, speech-to-speech & localization.", ...web("https://www.resemble.ai/")],
+          ["WellSaid Labs", "Corporate AI voiceovers & narration.", ...web("https://wellsaidlabs.com/")],
+          ["Lovo AI", "AI voice generator & video voiceover studio.", ...web("https://lovo.ai/")],
+          ["DupDub", "AI voiceover, dubbing & avatar content tool.", ...web("https://www.dupdub.com/")],
+          ["Voicemod", "Real-time voice changer & soundboard.", ...web("https://www.voicemod.net/")],
+          ["Adobe Podcast", "AI speech enhancement & mic check.", ...web("https://podcast.adobe.com/")],
+          ["Krisp", "AI noise cancellation for calls & recordings.", ...web("https://krisp.ai/")],
+          ["Stable Audio", "AI music & sound effect generation.", ...web("https://stableaudio.com/")],
+          ["Soundraw", "Royalty-free AI music customization.", ...web("https://soundraw.io/")],
+          ["Mureka", "AI music & song creation platform.", ...web("https://www.mureka.ai/")],
+          ["AIVA", "AI music composer for soundtracks & scores.", ...web("https://www.aiva.ai/")],
+          ["Beatoven.ai", "Mood-based AI background music generator.", ...web("https://www.beatoven.ai/")],
+          ["Mubert", "Generative music streams & royalty-free tracks.", ...web("https://mubert.com/")],
+          ["Boomy", "Create and share original AI-assisted songs.", ...web("https://boomy.com/")],
+          ["Loudly", "AI music maker, beats & audio tools.", ...web("https://www.loudly.com/")],
+          ["Moises AI", "Vocal separation, chord detection & practice tool.", ...ps("ai.moises")],
+          ["Lalal.ai", "AI vocal and instrument stem splitter.", ...web("https://www.lalal.ai/")]
+        ],
+        "VPN / Security": [
+          ["NordVPN", "Encrypted VPN connections & online privacy protection.", ...ps("com.nordvpn.android")],
+          ["ExpressVPN", "High-speed VPN apps across mobile & desktop.", ...ps("com.expressvpn.vpn")],
+          ["Surfshark", "VPN, ad blocker & identity protection suite.", ...ps("com.surfshark.vpnclient.android")],
+          ["Proton VPN", "Privacy-focused VPN built by Proton.", ...ps("ch.protonvpn.android")],
+          ["CyberGhost", "VPN privacy app across devices.", ...ps("de.mobileconcepts.cyberghost")],
+          ["Private Internet Access", "Configurable VPN & privacy tool.", ...ps("com.privateinternetaccess.android")],
+          ["Windscribe", "VPN & firewall privacy tool.", ...ps("com.windscribe.vpn")],
+          ["TunnelBear", "Simple friendly VPN for everyday browsing.", ...ps("com.tunnelbear.android")],
+          ["Mullvad VPN", "Privacy-first VPN service.", ...web("https://mullvad.net/")],
+          ["IPVanish", "VPN connection & online security app.", ...ps("com.ipvanish.vpn")],
+          ["Hotspot Shield", "VPN & Wi-Fi protection app.", ...ps("hotspotshield.android.vpn")],
+          ["1.1.1.1 WARP", "Fast DNS & WARP privacy connection.", ...ps("com.cloudflare.onedotonedotonedotone")],
+          ["Psiphon", "Circumvention & encrypted tunnel tool.", ...ps("com.psiphon3")],
+          ["PrivadoVPN", "VPN & encrypted browsing app.", ...ps("com.privadovpn.app")],
+          ["Hide.me", "VPN privacy & security app.", ...ps("me.hide.vpn")],
+          ["AdGuard VPN", "VPN & ad-blocking privacy app.", ...ps("com.adguard.vpn")],
+          ["Bitdefender VPN", "Encrypted VPN from Bitdefender.", ...ps("com.bitdefender.vpn")],
+          ["Norton Secure VPN", "Wi-Fi security & VPN by Norton.", ...ps("com.norton.vpn")],
+          ["McAfee Safe Connect", "VPN protection for public Wi-Fi.", ...ps("com.mcafee.vpn")],
+          ["Kaspersky VPN", "Secure connection & privacy VPN.", ...ps("com.kaspersky.vpn.android")],
+          ["Norton 360", "Mobile security, anti-malware & alerts.", ...ps("com.symantec.mobilesecurity")],
+          ["Kaspersky Security", "Antivirus, scam protection & app lock.", ...ps("com.kms.free")],
+          ["Bitdefender Mobile", "Android security scanner & web protection.", ...ps("com.bitdefender.security")],
+          ["Malwarebytes", "Malware scanning & mobile security.", ...ps("org.malwarebytes.antimalware")],
+          ["Avast Antivirus", "Security scanner, Wi-Fi check & cleaner.", ...ps("com.avast.android.mobilesecurity")],
+          ["AVG AntiVirus", "Mobile security & threat protection.", ...ps("com.antivirus")],
+          ["ESET Mobile Security", "Antivirus & anti-theft protection.", ...ps("com.eset.ems2.gp")],
+          ["Quick Heal", "Mobile security & anti-malware app.", ...ps("com.quickheal.mobileSecurity")],
+          ["K7 Total Security", "Device protection & security suite.", ...ps("com.k7computing.totalsecurity")],
+          ["Windows Defender", "Built-in Windows security & threat protection.", ...web("https://www.microsoft.com/windows/comprehensive-security")],
+          ["Bitwarden", "Open-source password manager & vault.", ...ps("com.x8bit.bitwarden")],
+          ["1Password", "Password manager, passkeys & secure vault.", ...ps("com.onepassword.android")],
+          ["LastPass", "Password storage & autofill manager.", ...ps("com.lastpass.lpandroid")],
+          ["Dashlane", "Password manager & identity alerts.", ...ps("com.dashlane")],
+          ["Keeper Security", "Encrypted password & digital vault.", ...ps("com.callpod.android_apps.keeper")],
+          ["KeePassDX", "Offline open-source password database.", ...ps("com.kunzisoft.keepass.free")],
+          ["Proton Pass", "Encrypted password & identity manager.", ...ps("proton.android.pass")],
+          ["Google Authenticator", "2-step verification (2FA) code generator.", ...ps("com.google.android.apps.authenticator2")],
+          ["Microsoft Authenticator", "2FA & passwordless sign-in app.", ...ps("com.microsoft.msa.authenticator")],
+          ["Authy", "Multi-device two-factor authentication app.", ...ps("com.authy.authy")],
+          ["Duo Mobile", "Two-factor authentication push app.", ...ps("com.duosecurity.duomobile")],
+          ["Truecaller", "Caller ID, spam call & SMS protection.", ...ps("com.truecaller")],
+          ["DuckDuckGo", "Privacy browser with tracker blocking.", ...ps("com.duckduckgo.mobile.android")],
+          ["Brave Browser", "Fast browser with built-in shields & ad blocking.", ...ps("com.brave.browser")],
+          ["Tor Browser", "Onion routing browser for strong anonymity.", ...ps("org.torproject.torbrowser")],
+          ["Firefox Focus", "Automatic privacy browser that erases sessions.", ...ps("org.mozilla.focus")],
+          ["AdGuard", "System-wide ad & tracker blocking.", ...web("https://adguard.com/")],
+          ["Blokada", "Ad & tracker blocker for privacy.", ...web("https://blokada.org/")],
+          ["GlassWire", "Network monitor & firewall visibility tool.", ...web("https://www.glasswire.com/")],
+          ["Have I Been Pwned", "Check if an email or password appeared in breaches.", ...web("https://haveibeenpwned.com/")]
+        ],
+        "Social Media": [
+          ["Instagram", "Photo & Reels sharing, stories & messaging.", ...ps("com.instagram.android")],
+          ["WhatsApp", "Private messaging, voice/video calls & status.", ...ps("com.whatsapp")],
+          ["Facebook", "Social network, groups, marketplace & video.", ...ps("com.facebook.katana")],
+          ["YouTube", "Video streaming, Shorts, music & creators.", ...ps("com.google.android.youtube")],
+          ["Telegram", "Fast cloud messaging, channels & large groups.", ...ps("org.telegram.messenger")],
+          ["Snapchat", "Camera messaging, Snaps, Lenses & maps.", ...ps("com.snapchat.android")],
+          ["X", "Real-time posts, news, discussions & video.", ...ps("com.twitter.android")],
+          ["LinkedIn", "Professional networking, jobs & career updates.", ...ps("com.linkedin.android")],
+          ["Pinterest", "Visual discovery, moodboards & DIY ideas.", ...ps("com.pinterest")],
+          ["Reddit", "Topic communities, discussions & AMAs.", ...ps("com.reddit.frontpage")],
+          ["Threads", "Text-based conversation app by Instagram.", ...ps("com.instagram.barcelona")],
+          ["Discord", "Voice, video & text communities for gaming & study.", ...ps("com.discord")],
+          ["ShareChat", "Indian regional social network & short videos.", ...ps("in.mohalla.sharechat")],
+          ["Moj", "Short video entertainment app.", ...ps("in.mohalla.video")],
+          ["Josh", "Short videos & creator feed app.", ...ps("com.eterno.shortvideos")],
+          ["Quora", "Questions and answers knowledge platform.", ...ps("com.quora.android")],
+          ["TikTok", "Short-form video creation & discovery.", ...ps("com.zhiliaoapp.musically")],
+          ["Messenger", "Chat & calls with Facebook friends.", ...ps("com.facebook.orca")],
+          ["Signal", "End-to-end encrypted private messaging.", ...ps("org.thoughtcrime.securesms")],
+          ["WeChat", "Messaging, social feed & mini programs.", ...ps("com.tencent.mm")],
+          ["Viber", "Messages, voice & video calls.", ...ps("com.viber.voip")],
+          ["LINE", "Messaging, stickers & voice/video calls.", ...ps("jp.naver.line.android")],
+          ["Tumblr", "Blogging, fandoms & creative posts.", ...ps("com.tumblr")],
+          ["Bluesky", "Decentralized social feed & microblogging.", ...ps("xyz.blueskyweb.app")],
+          ["Mastodon", "Decentralized social networking servers.", ...ps("org.joinmastodon.android")],
+          ["Twitch", "Live streaming for gaming, esports & IRL.", ...ps("tv.twitch.android.app")],
+          ["Kick", "Live streaming platform for creators.", ...ps("com.kick.mobile")],
+          ["Chingari", "Short video & social community app.", ...ps("io.chingari.app")],
+          ["Hipi", "Short video entertainment & trends.", ...ps("com.zee5.hipi")],
+          ["Likee", "Short video effects & social community.", ...ps("video.like")],
+          ["Kwai", "Short videos & social sharing.", ...ps("com.kwai.video")],
+          ["Bigo Live", "Live video streaming & social broadcasts.", ...ps("sg.bigo.live")],
+          ["Tango", "Live video broadcasts & social chat.", ...ps("com.tango.android")],
+          ["Clubhouse", "Audio rooms & live voice conversations.", ...ps("com.clubhouse.app")],
+          ["Nextdoor", "Neighborhood updates & local community.", ...ps("com.nextdoor")],
+          ["Lemon8", "Lifestyle, beauty, food & fashion discovery.", ...ps("com.ss.android.ugc.trill")],
+          ["BeReal", "Daily authentic photo sharing with friends.", ...ps("com.bereal.ft")],
+          ["VK", "Social network, messaging & media.", ...ps("com.vkontakte.android")],
+          ["KakaoTalk", "Messaging & calls app.", ...ps("com.kakao.talk")],
+          ["imo", "Video calls, voice calls & messaging.", ...ps("com.imo.android.imoim")],
+          ["Skype", "Video calls, voice calls & chat.", ...ps("com.skype.raider")],
+          ["Koo", "Microblogging & Indian language posts.", ...ps("com.koo.app")],
+          ["Roposo", "Short videos & social entertainment.", ...ps("com.roposo.android")],
+          ["Smule", "Singing & music social community.", ...ps("com.smule.singandroid")],
+          ["StarMaker", "Karaoke & singing social app.", ...ps("com.starmakerinteractive.starmaker")],
+          ["Wattpad", "Stories, serial fiction & reader community.", ...ps("wp.wattpad")],
+          ["Medium", "Essays, stories & tech articles.", ...ps("com.medium.reader")],
+          ["Substack", "Newsletters, writing & creator publications.", ...ps("com.substack.app")],
+          ["Flickr", "Photo hosting & photography community.", ...ps("com.flickr.android")],
+          ["Weibo", "Social media & microblogging platform.", ...ps("com.sina.weibo")]
+        ],
+        "Utilities": [
+          ["Files by Google", "File manager, storage cleaner & offline sharing.", ...ps("com.google.android.apps.nbu.files")],
+          ["ShareMe", "Fast local file transfer without internet.", ...ps("com.xiaomi.midrop")],
+          ["CCleaner", "Device cleanup & storage optimization tool.", ...ps("com.piriform.ccleaner")],
+          ["ZArchiver", "Archive manager for ZIP, RAR, 7z & TAR files.", ...ps("ru.zdevs.zarchiver")],
+          ["RAR", "Compress and extract RAR & ZIP archives.", ...ps("com.rarlab.rar")],
+          ["Adobe Scan", "Document and receipt scanner to PDF.", ...ps("com.adobe.scan.android")],
+          ["Microsoft Lens", "Scan whiteboards, notes & documents cleanly.", ...ps("com.microsoft.office.officelens")],
+          ["CamScanner", "Mobile document scanning & PDF tools.", ...ps("com.intsig.camscanner")],
+          ["Google Translate", "Instant text, camera & voice translation.", ...ps("com.google.android.apps.translate")],
+          ["DigiLocker", "Digital wallet for official Indian documents.", ...ps("com.digilocker.android")],
+          ["Speedtest by Ookla", "Internet download, upload & ping speed test.", ...ps("org.zwanoosa.android.speedtest")],
+          ["Shazam", "Identify songs playing around you in seconds.", ...ps("com.shazam.android")],
+          ["Nova Launcher", "Customizable Android home screen launcher.", ...ps("com.teslacoilsw.launcher")],
+          ["Solid Explorer", "Dual-pane file manager & cloud storage tool.", ...ps("pl.solidexplorer2")],
+          ["Termux", "Android terminal emulator & Linux environment.", ...web("https://termux.dev/")],
+          ["Tasker", "Android automation rules & triggers.", ...ps("net.dinglisch.android.taskerm")],
+          ["7-Zip", "Free and open-source file archiver.", ...web("https://www.7-zip.org/")],
+          ["AVG Cleaner", "Storage analyzer & junk cleanup utility.", ...ps("com.avg.cleaner")],
+          ["Avast Cleanup", "Photo cleanup & storage space helper.", ...ps("com.avast.android.cleaner")],
+          ["SD Maid", "File system & storage cleaning tool.", ...ps("eu.thedarken.sdm")],
+          ["Microsoft PowerToys", "Windows power-user utilities & window tools.", ...web("https://learn.microsoft.com/windows/powertoys/")],
+          ["Rufus", "Create bootable USB drives quickly.", ...web("https://rufus.ie/")],
+          ["SHAREit", "File transfer & media sharing utility.", ...ps("com.lenovo.anyshare.gps")],
+          ["Xender", "Cross-device file sharing app.", ...ps("cn.xender")],
+          ["LocalSend", "Cross-platform offline file transfer over Wi-Fi.", ...ps("org.localsend.localsend_app")],
+          ["KDE Connect", "Sync notifications & files between phone & PC.", ...ps("org.kde.kdeconnect_tp")],
+          ["AnyDesk", "Fast remote desktop access & support.", ...ps("com.anydesk.anydeskandroid")],
+          ["TeamViewer", "Remote support & screen sharing.", ...ps("com.teamviewer.teamviewer.market.mobile")],
+          ["Chrome Remote Desktop", "Access your computer remotely from Chrome/mobile.", ...ps("com.google.chromeremotedesktop")],
+          ["Find My Device", "Locate, lock or ring lost Android devices.", ...ps("com.google.android.apps.adm")],
+          ["Samsung Smart Switch", "Transfer data to a new Galaxy device.", ...ps("com.sec.android.easyMover")],
+          ["Clone Phone", "Migrate contacts, photos & apps between phones.", ...ps("com.oneplus.backuprestore")],
+          ["Gboard", "Google keyboard with glide typing & voice input.", ...ps("com.google.android.inputmethod.latin")],
+          ["Microsoft SwiftKey", "Adaptive keyboard with AI & swipe typing.", ...ps("com.touchtype.swiftkey")],
+          ["AccuBattery", "Battery health, charge speed & usage insights.", ...ps("com.digibites.accubattery")],
+          ["CPU-Z", "Hardware & system information utility.", ...ps("com.cpuid.cpu_z")],
+          ["AIDA64", "Detailed hardware & sensor diagnostics.", ...ps("com.finalwire.aida64")],
+          ["MacroDroid", "Simple task & macro automation for Android.", ...ps("com.arlosoft.macrodroid")],
+          ["IFTTT", "Connect apps & automate routine actions.", ...ps("com.ifttt.ifttt")],
+          ["BitTorrent", "Torrent client for downloading files.", ...ps("com.bittorrent.client")],
+          ["uTorrent", "Lightweight torrent downloader.", ...ps("com.utorrent.client")],
+          ["IDM", "Internet Download Manager utility.", ...web("https://www.internetdownloadmanager.com/")],
+          ["1DM", "Fast download manager & browser on Android.", ...ps("idm.internet.download.manager")],
+          ["CX File Explorer", "Clean file manager with network & cloud support.", ...ps("com.cxinventor.file.explorer")],
+          ["FX File Explorer", "File explorer with root/network/cloud add-ons.", ...ps("nextapp.fx")],
+          ["Niagara Launcher", "Minimalist one-handed Android launcher.", ...ps("bitpit.launcher")],
+          ["Microsoft Launcher", "Customizable Android launcher with feed.", ...ps("com.microsoft.launcher")],
+          ["Zedge", "Wallpapers, ringtones & notification sounds.", ...ps("net.zedge.android")],
+          ["Google Clock", "Alarms, timers, stopwatch & bedtime.", ...ps("com.google.android.deskclock")],
+          ["Google Calculator", "Standard & scientific calculator.", ...ps("com.google.android.calculator")]
+        ],
+        "Coding & Dev": [
+          ["VS Code", "Lightweight code editor with extensions & Git.", ...web("https://code.visualstudio.com/")],
+          ["GitHub", "Code hosting, pull requests & open-source collaboration.", ...ps("com.github.android")],
+          ["GitHub Copilot", "AI pair programmer inside code editors.", ...web("https://github.com/features/copilot")],
+          ["Cursor", "AI-native code editor for software development.", ...web("https://www.cursor.com/")],
+          ["Windsurf", "AI IDE & coding workspace.", ...web("https://windsurf.com/")],
+          ["PyCharm", "Python IDE for development & data science.", ...web("https://www.jetbrains.com/pycharm/")],
+          ["IntelliJ IDEA", "Java & Kotlin IDE by JetBrains.", ...web("https://www.jetbrains.com/idea/")],
+          ["Android Studio", "Official IDE for Android app development.", ...web("https://developer.android.com/studio")],
+          ["Xcode", "Apple IDE for iOS, iPadOS & macOS apps.", ...web("https://developer.apple.com/xcode/")],
+          ["Sublime Text", "Fast cross-platform text & code editor.", ...web("https://www.sublimetext.com/")],
+          ["Notepad++", "Fast Windows source code & text editor.", ...web("https://notepad-plus-plus.org/")],
+          ["Replit", "Browser IDE, cloud hosting & instant coding.", ...ps("com.replit.app")],
+          ["CodePen", "Front-end web playground for HTML, CSS & JS.", ...web("https://codepen.io/")],
+          ["Stack Overflow", "Developer Q&A community & troubleshooting.", ...web("https://stackoverflow.com/")],
+          ["GitLab", "DevSecOps platform, Git repos & CI/CD.", ...web("https://gitlab.com/")],
+          ["Bitbucket", "Git code management for teams.", ...web("https://bitbucket.org/")],
+          ["Docker", "Containerize and run applications consistently.", ...web("https://www.docker.com/")],
+          ["Kubernetes", "Container orchestration for scalable apps.", ...web("https://kubernetes.io/")],
+          ["Postman", "API testing, collections & documentation tool.", ...web("https://www.postman.com/")],
+          ["Insomnia", "API client for REST, GraphQL & gRPC.", ...web("https://insomnia.rest/")],
+          ["Jupyter Notebook", "Interactive notebooks for Python & data work.", ...web("https://jupyter.org/")],
+          ["Google Colab", "Free cloud Jupyter notebooks with GPU/TPU.", ...web("https://colab.research.google.com/")],
+          ["Eclipse", "Open-source IDE for Java & enterprise tools.", ...web("https://eclipseide.org/")],
+          ["NetBeans", "Open-source IDE for web, Java & PHP.", ...web("https://netbeans.apache.org/")],
+          ["Neovim", "Modern Vim-based text & code editor.", ...web("https://neovim.io/")],
+          ["WebStorm", "JavaScript & TypeScript IDE by JetBrains.", ...web("https://www.jetbrains.com/webstorm/")],
+          ["PhpStorm", "PHP & web development IDE.", ...web("https://www.jetbrains.com/phpstorm/")],
+          ["CLion", "C and C++ IDE by JetBrains.", ...web("https://www.jetbrains.com/clion/")],
+          ["RubyMine", "Ruby and Rails IDE by JetBrains.", ...web("https://www.jetbrains.com/ruby/")],
+          ["Visual Studio", "Full-featured Windows IDE for .NET & C++.", ...web("https://visualstudio.microsoft.com/")],
+          ["Acode", "Code editor & web server on Android.", ...ps("com.foxdebug.acodefree")],
+          ["Pydroid 3", "Run Python 3 scripts & packages on Android.", ...ps("ru.iiec.pydroid3")],
+          ["Dcoder", "Mobile compiler & coding IDE.", ...ps("com.papaya.dcoder")],
+          ["Sololearn", "Learn coding interactively on mobile & web.", ...ps("com.sololearn")],
+          ["Mimo", "Bite-sized coding lessons on mobile.", ...ps("com.getmimo")],
+          ["Programming Hub", "Coding tutorials & compiler examples.", ...ps("com.freeit.programmes")],
+          ["LeetCode", "Coding interview practice & algorithm problems.", ...web("https://leetcode.com/")],
+          ["HackerRank", "Coding challenges, skills & developer contests.", ...web("https://www.hackerrank.com/")],
+          ["GeeksforGeeks", "Computer science tutorials, DSA & interview prep.", ...ps("free.programming.programming")],
+          ["Codeforces", "Competitive programming contests & archive.", ...web("https://codeforces.com/")],
+          ["CodeChef", "Competitive coding platform & practice.", ...web("https://www.codechef.com/")],
+          ["W3Schools", "Web development tutorials & interactive editor.", ...web("https://www.w3schools.com/")],
+          ["MDN Web Docs", "Web platform, HTML, CSS & JavaScript reference.", ...web("https://developer.mozilla.org/")],
+          ["Vercel", "Deploy front-end apps & serverless functions.", ...web("https://vercel.com/")],
+          ["Netlify", "Web hosting, continuous deploy & edge tools.", ...web("https://www.netlify.com/")],
+          ["Firebase", "App backend, auth, database & hosting.", ...web("https://firebase.google.com/")],
+          ["Supabase", "Postgres backend, auth & storage platform.", ...web("https://supabase.com/")],
+          ["MongoDB Compass", "GUI for exploring & querying MongoDB.", ...web("https://www.mongodb.com/products/tools/compass")],
+          ["MySQL Workbench", "Visual database design & SQL administration.", ...web("https://www.mysql.com/products/workbench/")],
+          ["Figma", "Collaborative UI/UX design & prototyping tool.", ...ps("com.figma.mirror")]
+        ],
+        "Study & Productivity": [
+          ["Notion", "Connected notes, wikis, tasks & project docs.", ...ps("notion.id")],
+          ["Google Keep", "Quick notes, checklists & reminders.", ...ps("com.google.android.keep")],
+          ["Microsoft OneNote", "Digital notebooks across devices.", ...ps("com.microsoft.office.onenote")],
+          ["Evernote", "Notes, tasks, web clips & notebooks.", ...ps("com.evernote")],
+          ["Obsidian", "Local Markdown knowledge base & linked notes.", ...ps("md.obsidian")],
+          ["GoodNotes", "Digital handwriting notes & PDF markup.", ...web("https://www.goodnotes.com/")],
+          ["Notability", "Note-taking, audio notes & PDF annotation.", ...web("https://notability.com/")],
+          ["Todoist", "Task manager, to-do lists & daily planning.", ...ps("com.todoist")],
+          ["TickTick", "To-do lists, habits, calendar & focus timer.", ...ps("com.ticktick.task")],
+          ["Microsoft To Do", "Daily planner & shared task lists.", ...ps("com.microsoft.todos")],
+          ["Trello", "Kanban boards, cards & project tracking.", ...ps("com.trello")],
+          ["Asana", "Team projects, tasks & timelines.", ...ps("com.asana.app")],
+          ["ClickUp", "Tasks, docs, goals & project management.", ...ps("com.clickup.app")],
+          ["Monday.com", "Work management & workflow boards.", ...ps("com.monday.monday")],
+          ["Jira", "Issue & project tracking for software teams.", ...ps("com.atlassian.android.jira.core")],
+          ["Google Calendar", "Schedules, events, reminders & time blocking.", ...ps("com.google.android.calendar")],
+          ["Forest", "Focus timer to stay off distractions while studying.", ...ps("cc.forestapp")],
+          ["Focus To-Do", "Pomodoro timer & task management.", ...ps("com.superelement.pomotodo")],
+          ["Pomofocus", "Online Pomodoro timer for focused study blocks.", ...web("https://pomofocus.io/")],
+          ["Anki", "Spaced-repetition flashcards for long-term memory.", ...ps("com.ichi2.anki")],
+          ["Quizlet", "Study sets, flashcards & practice tests.", ...ps("com.quizlet.quizletandroid")],
+          ["RemNote", "Spaced-repetition notes & study flashcards.", ...web("https://www.remnote.com/")],
+          ["NotebookLM", "AI research assistant grounded in your sources.", ...web("https://notebooklm.google/")],
+          ["Xodo PDF Reader", "Read, annotate, merge & edit PDF documents.", ...ps("com.xodo.pdf.reader")],
+          ["Adobe Acrobat Reader", "View, annotate, sign & manage PDF files.", ...ps("com.adobe.reader")],
+          ["Foxit PDF Editor", "PDF viewing, editing & document tools.", ...ps("com.foxit.mobile.pdf.lite")],
+          ["Habitica", "Gamified habit & daily task tracker.", ...ps("com.habitrpg.android.habitica")],
+          ["Streaks", "Build & track daily habits.", ...web("https://streaksapp.com/")],
+          ["Loop Habit Tracker", "Simple open-source habit tracker.", ...ps("org.isoron.uhabits")],
+          ["Toggl Track", "Time tracking for study, work & projects.", ...ps("com.toggl.goblue")],
+          ["RescueTime", "Screen time & focus analytics tool.", ...web("https://www.rescuetime.com/")],
+          ["Slack", "Team messaging, channels & project threads.", ...ps("com.Slack")],
+          ["Microsoft Teams", "Chat, meetings, calls & collaboration.", ...ps("com.microsoft.teams")],
+          ["Zoom", "Video meetings, screen sharing & webinars.", ...ps("us.zoom.videomeetings")],
+          ["Google Meet", "HD video calls & online meetings.", ...ps("com.google.android.apps.tachyon")],
+          ["Miro", "Online visual whiteboard & brainstorming.", ...ps("com.miroapp.miroapp")],
+          ["MindMeister", "Collaborative online mind mapping.", ...ps("com.meisterlabs.mindmeister")],
+          ["Xmind", "Mind mapping & brainstorming tool.", ...ps("org.xmind.cognition.android")],
+          ["Pocket", "Save articles & stories to read later.", ...ps("com.ideashower.readitlater.pro")],
+          ["Instapaper", "Clean distraction-free article reading.", ...ps("com.instapaper.android")],
+          ["Readwise", "Review & organize book and article highlights.", ...ps("com.readwise")],
+          ["Kindle", "Read eBooks, comics & study guides.", ...ps("com.amazon.kindle")],
+          ["Audible", "Audiobooks & spoken-word listening.", ...ps("com.audible.application")],
+          ["Blinkist", "Key insights from non-fiction books.", ...ps("com.blinkist.android")],
+          ["WolframAlpha", "Computational knowledge engine for math & science.", ...ps("com.wolfram.android.alpha")],
+          ["Photomath", "Scan math problems for step-by-step explanations.", ...ps("com.microblink.photomath")],
+          ["Microsoft Math Solver", "Step-by-step math help & practice.", ...ps("com.microsoft.math")],
+          ["GeoGebra", "Interactive geometry, algebra & graphing tool.", ...ps("org.geogebra.android")],
+          ["Desmos", "Free online graphing calculator.", ...web("https://www.desmos.com/")],
+          ["Coggle", "Shared mind maps & flow diagrams.", ...web("https://coggle.it/")]
+        ],
+        "Maps & Media": [
+          ["Google Maps", "Turn-by-turn navigation, live traffic & places.", ...ps("com.google.android.apps.maps")],
+          ["Apple Maps", "Maps, directions & place discovery.", ...web("https://www.apple.com/maps/")],
+          ["Waze", "Community-driven live traffic & road alerts.", ...ps("com.waze")],
+          ["Mappls", "Indian navigation, maps & route guidance.", ...ps("com.mmi.maps")],
+          ["Bing Maps", "Online maps, directions & aerial views.", ...web("https://www.bing.com/maps")],
+          ["HERE WeGo", "Navigation & offline maps support.", ...ps("com.here.app.maps")],
+          ["Maps.me", "Offline maps & travel routes.", ...ps("com.mapswithme.maps.pro")],
+          ["Organic Maps", "Offline maps for hiking, cycling & travel.", ...ps("app.organicmaps")],
+          ["OsmAnd", "OpenStreetMap navigation & offline maps.", ...ps("net.osmand")],
+          ["Google Earth", "3D satellite imagery & global exploration.", ...ps("com.google.earth")],
+          ["Radarbot", "Road & speed camera alerts navigation.", ...ps("com.radarbot.android")],
+          ["What3words", "3-word location addressing system.", ...ps("com.what3words.android.app")],
+          ["Citymapper", "Transit routes, buses, metro & walking.", ...ps("com.citymapper.app.release")],
+          ["Moovit", "Public transit schedules & live arrivals.", ...ps("com.tranzmate")],
+          ["Komoot", "Cycling, hiking & outdoor route planner.", ...ps("de.komoot.android")],
+          ["AllTrails", "Hiking & trail maps with reviews.", ...ps("com.alltrails.alltrails")],
+          ["Strava Maps", "Running, cycling & workout GPS tracking.", ...ps("com.strava")],
+          ["Google Street View", "Street-level imagery & panoramas.", ...ps("com.google.android.street")],
+          ["GPS Area Measure", "Measure land area & distances with GPS.", ...ps("com.vlv.aravali")],
+          ["Digital Compass", "Compass & direction tool.", ...ps("com.vinayak.compass")],
+          ["Spotify", "Music streaming, playlists & podcasts.", ...ps("com.spotify.music")],
+          ["YouTube Music", "Songs, albums, live performances & mixes.", ...ps("com.google.android.apps.youtube.music")],
+          ["JioSaavn", "Indian & global music streaming.", ...ps("com.jio.media.jiobeats")],
+          ["Gaana", "Songs, playlists & music streaming.", ...ps("com.gaana")],
+          ["Wynk Music", "Music streaming & playlists.", ...ps("com.bsbportal.music")],
+          ["Apple Music", "Music catalog & curated stations.", ...ps("com.apple.android.music")],
+          ["Amazon Music", "Songs, stations & podcasts.", ...ps("com.amazon.mp3")],
+          ["SoundCloud", "Independent tracks, remixes & audio creators.", ...ps("com.soundcloud.android")],
+          ["Pocket FM", "Audio series & storytelling.", ...ps("com.pocketfm.in")],
+          ["Kuku FM", "Audiobooks, stories & learning audio.", ...ps("com.vlv.aravali")],
+          ["VLC Media Player", "Play almost any video or audio format.", ...ps("org.videolan.vlc")],
+          ["MX Player", "Video playback & media player.", ...ps("com.mxtech.videoplayer.ad")],
+          ["KMPlayer", "HD video player & media playback.", ...ps("com.kmplayer")],
+          ["PotPlayer", "Feature-rich video & media player.", ...web("https://potplayer.daum.net/")],
+          ["MPV", "Lightweight media player.", ...web("https://mpv.io/")],
+          ["Plex", "Personal media server & streaming.", ...ps("com.plexapp.android")],
+          ["Kodi", "Home theater media center.", ...ps("org.xbmc.kodi")],
+          ["Poweramp", "Local music player with EQ.", ...ps("com.maxmpz.audioplayer")],
+          ["Musicolet", "Lightweight offline music player.", ...ps("in.krosbits.musicolet")],
+          ["BlackPlayer", "Customizable local music player.", ...ps("com.musicplayer.blackplayerfree")],
+          ["AIMP", "Audio player & sound utility.", ...ps("com.aimp.player")],
+          ["foobar2000", "Advanced audio player.", ...ps("com.foobar2000.foobar2000")],
+          ["Deezer", "Music streaming & audio channels.", ...ps("deezer.android.app")],
+          ["Tidal", "Music streaming platform.", ...ps("com.aspiro.tidal")],
+          ["Pandora", "Music & radio stations.", ...ps("com.pandora.android")],
+          ["TuneIn Radio", "Live radio, news, sports & podcasts.", ...ps("tunein.player")],
+          ["Audacity", "Audio recording & multi-track editing tool.", ...web("https://www.audacityteam.org/")],
+          ["YouTube Podcasts", "Podcasts & shows on YouTube.", ...ps("com.google.android.youtube")],
+          ["Podcast Addict", "Podcast & radio episodes manager.", ...ps("com.bambuna.podcastaddict")],
+          ["Shazam Music", "Identify songs playing around you.", ...ps("com.shazam.android")]
+        ],
+        "Games & Emulators": [
+          ["BGMI", "Battle Royale multiplayer action shooter.", ...ps("com.pubg.imobile")],
+          ["Free Fire MAX", "Fast-paced survival shooter with enhanced visuals.", ...ps("com.dts.freefiremax")],
+          ["Call of Duty Mobile", "Multiplayer & Battle Royale shooter modes.", ...ps("com.activision.callofduty.shooter")],
+          ["Minecraft", "Sandbox building, survival & creative worlds.", ...ps("com.mojang.minecraftpe")],
+          ["Roblox", "User-created games & virtual worlds.", ...ps("com.roblox.client")],
+          ["Subway Surfers", "Endless arcade runner game.", ...ps("com.kiloo.subwaysurf")],
+          ["Candy Crush Saga", "Match-3 puzzle game.", ...ps("com.king.candycrushsaga")],
+          ["Ludo King", "Classic board game with friends & online modes.", ...ps("com.ludo.king")],
+          ["Clash of Clans", "Strategy base building & clan wars.", ...ps("com.supercell.clashofclans")],
+          ["Clash Royale", "Real-time card strategy & tower battles.", ...ps("com.supercell.clashroyale")],
+          ["Brawl Stars", "3v3 multiplayer arena & brawlers.", ...ps("com.supercell.brawlstars")],
+          ["Genshin Impact", "Open-world action RPG.", ...ps("com.miHoYo.GenshinImpact")],
+          ["EA Sports FC Mobile", "Football leagues, teams & live matches.", ...ps("com.ea.gp.fifamobile")],
+          ["eFootball", "Football simulation & online matches.", ...ps("jp.konami.pesam")],
+          ["Real Cricket", "Cricket tournaments, teams & multiplayer.", ...ps("com.nautilus.realcricket3d")],
+          ["WCC3", "World Cricket Championship game.", ...ps("com.nextwave.wcc3")],
+          ["Asphalt", "Arcade racing & supercars.", ...ps("com.gameloft.android.ANMP.GloftA9HM")],
+          ["Hill Climb Racing", "Physics driving & hill climb game.", ...ps("com.fingersoft.hcr2")],
+          ["Temple Run 2", "Endless running adventure game.", ...ps("com.imangi.templerun2")],
+          ["8 Ball Pool", "Online billiards & pool game.", ...ps("com.miniclip.eightballpool")],
+          ["Chess.com", "Play chess online, puzzles & lessons.", ...ps("com.chess")],
+          ["Among Us", "Social deduction party game.", ...ps("com.innersloth.spacemafia")],
+          ["Valorant", "Tactical 5v5 character shooter.", ...web("https://playvalorant.com/")],
+          ["GTA V", "Open-world action adventure game.", ...web("https://www.rockstargames.com/gta-v")],
+          ["Counter-Strike 2", "Competitive tactical FPS.", ...web("https://www.counter-strike.net/")],
+          ["Fortnite", "Battle Royale & creative modes.", ...web("https://www.fortnite.com/")],
+          ["PUBG PC", "Battle Royale shooter game.", ...web("https://pubg.com/")],
+          ["Steam", "PC gaming store, library & community.", ...web("https://store.steampowered.com/")],
+          ["Epic Games Store", "PC games, free weekly titles & store.", ...web("https://store.epicgames.com/")],
+          ["Xbox Game Pass", "Game subscription library across devices.", ...ps("com.microsoft.xboxone.smartglass")],
+          ["PlayStation App", "PlayStation store, messages & remote play.", ...ps("com.scee.psxandroid")],
+          ["GeForce NOW", "Cloud gaming streamed from servers.", ...ps("com.nvidia.geforcenow")],
+          ["PPSSPP", "PSP emulator for Android & desktop.", ...ps("org.ppsspp.ppsspp")],
+          ["RetroArch", "Multi-system retro game emulator frontend.", ...ps("com.retroarch")],
+          ["Dolphin Emulator", "GameCube & Wii emulator.", ...web("https://dolphin-emu.org/")],
+          ["DuckStation", "PlayStation 1 emulator.", ...ps("com.github.stenzek.duckstation")],
+          ["AetherSX2", "PlayStation 2 emulator for Android.", ...web("https://aethersx2.com/")],
+          ["Citra", "3DS emulator project.", ...web("https://citra-emu.org/")],
+          ["Yuzu", "Nintendo Switch emulator project.", ...web("https://yuzu-emu.org/")],
+          ["DraStic DS", "Nintendo DS emulator for Android.", ...ps("com.dsemu.drastic")],
+          ["My Boy! GBA", "Game Boy Advance emulator for Android.", ...ps("com.fastemulator.gba")],
+          ["BlueStacks", "Android app & game player for PC/Mac.", ...web("https://www.bluestacks.com/")],
+          ["LDPlayer", "Android emulator for PC gaming.", ...web("https://www.ldplayer.net/")],
+          ["NoxPlayer", "Android emulator for PC.", ...web("https://www.bignox.com/")],
+          ["GameLoop", "Mobile gaming emulator for PC.", ...web("https://www.gameloop.com/")],
+          ["MEmu Play", "Android emulator for Windows.", ...web("https://www.memuplay.com/")],
+          ["Winlator", "Run Windows apps & games on Android.", ...web("https://winlator.org/")],
+          ["ExaGear", "Compatibility layer for Android.", ...web("https://exagear.com/")],
+          ["Lemuroid", "All-in-one emulator for Android.", ...ps("com.swordfish.lemuroid")],
+          ["MAME4droid", "Arcade emulator for Android.", ...ps("com.seleuco.mame4doid")]
+        ],
+        "Payments & UPI": [
+          ["Google Pay", "UPI payments, bill pay, recharges & bank transfers.", ...ps("com.google.android.apps.nbu.paisa.user")],
+          ["PhonePe", "UPI money transfer, bills, recharges & insurance.", ...ps("com.phonepe.app")],
+          ["Paytm", "Payments, recharges, bill payments & tickets.", ...ps("net.one97.paytm")],
+          ["BHIM UPI", "NPCI UPI payments app.", ...ps("in.org.npci.upiapp")],
+          ["Amazon Pay", "UPI, utility bills & shopping payments.", ...ps("in.amazon.mShop.android.shopping")],
+          ["CRED", "Credit card bill payments & member rewards.", ...ps("com.dreamplug.androidapp")],
+          ["Navi", "UPI, loans, health insurance & mutual funds.", ...ps("com.naviapp")],
+          ["Mobikwik", "Wallet, UPI, recharges & bill payments.", ...ps("com.mobikwik_new")],
+          ["Freecharge", "Recharges, bill payments & offers.", ...ps("com.freecharge.android")],
+          ["Airtel Thanks", "Recharges, bills, UPI & Airtel services.", ...ps("com.myairtel.app")],
+          ["MyJio", "Jio recharge, bills & JioPay UPI.", ...ps("com.jio.myjio")],
+          ["WhatsApp Pay", "Send & receive UPI money inside WhatsApp.", ...ps("com.whatsapp")],
+          ["super.money", "UPI payments & cashback rewards.", ...ps("money.super.app")],
+          ["Slice", "Payments, card & personal finance app.", ...ps("indwin.c3.shareapp")],
+          ["Jupiter", "Digital banking, savings & UPI.", ...ps("money.jupiter.app")],
+          ["Fi Money", "Smart banking, savings & UPI.", ...ps("com.epifi.paisa")],
+          ["FamApp", "UPI & payments app for students & teens.", ...ps("com.fampay.in")],
+          ["BharatPe", "Merchant QR payments & business tools.", ...ps("com.bharatpe.app")],
+          ["PayZapp", "HDFC Bank payments & shopping app.", ...ps("com.enstage.wibmo.hdfc")],
+          ["iMobile Pay", "ICICI Bank mobile banking & UPI.", ...ps("com.csam.icici.bank.imobile")],
+          ["YONO SBI", "State Bank of India mobile banking & UPI.", ...ps("com.sbi.lotusintouch")],
+          ["Axis Mobile", "Axis Bank mobile banking & UPI.", ...ps("com.axis.mobile")],
+          ["Kotak811", "Kotak mobile banking & UPI payments.", ...ps("com.msf.kbank.mobile")],
+          ["IndusMobile", "IndusInd Bank mobile banking & UPI.", ...ps("com.indusind.indusmobile")],
+          ["BoB World", "Bank of Baroda mobile banking & UPI.", ...ps("com.bobworld.android")],
+          ["Canara ai1", "Canara Bank mobile banking & UPI.", ...ps("com.canarabank.mobility")],
+          ["PNB ONE", "Punjab National Bank mobile banking & UPI.", ...ps("com.pnb.pnbone")],
+          ["PayPal", "Online payments & international checkout.", ...ps("com.paypal.android.p2pmobile")],
+          ["Stripe", "Online payment infrastructure for businesses.", ...web("https://stripe.com/")],
+          ["Razorpay", "Payment gateway & business banking tools.", ...web("https://razorpay.com/")],
+          ["Cashfree", "Payments & payouts platform for businesses.", ...web("https://www.cashfree.com/")],
+          ["PayU", "Digital payments & checkout solutions.", ...web("https://payu.in/")],
+          ["Wise", "International money transfers & multi-currency.", ...ps("com.wise.android")],
+          ["Western Union", "Global money transfer services.", ...ps("com.westernunion.moneytransferr3.mt")],
+          ["Remitly", "International remittances & transfers.", ...ps("io.remitly.androidapp")],
+          ["Skrill", "Digital wallet & online transfers.", ...ps("com.skrill.paid")],
+          ["Payoneer", "Global cross-border payments for freelancers & sellers.", ...ps("com.payoneer.android")],
+          ["Zerodha Kite", "Stocks, F&O & mutual funds trading platform.", ...ps("com.zerodha.kite3")],
+          ["Groww", "Mutual funds, stocks & investing app.", ...ps("com.nextbillion.groww")],
+          ["Upstox", "Trading & investment app for stocks & IPOs.", ...ps("in.upstox.app")],
+          ["Angel One", "Stock broking, investments & market tools.", ...ps("com.msf.angelmobile")],
+          ["Dhan", "Trading & investing platform.", ...ps("com.dhan.live")],
+          ["INDmoney", "Portfolio tracking & global/Indian investments.", ...ps("in.indwealth")],
+          ["ET Money", "Mutual funds, investments & expense tracking.", ...ps("com.etmoney")],
+          ["CoinDCX", "Crypto trading & digital assets platform.", ...ps("com.coindcx.app")],
+          ["Mudrex", "Crypto investing & portfolio app.", ...ps("com.mudrex.android")],
+          ["Bajaj Finserv", "Loans, EMI store, bills & financial services.", ...ps("org.altruaist.bajajfinserv.customer")],
+          ["Paisabazaar", "Compare loans, credit cards & credit score.", ...ps("com.paisabazaar.app")],
+          ["BankBazaar", "Financial comparison & credit score tools.", ...ps("com.bankbazaar.androidapp")],
+          ["OneScore", "Credit score check & credit card management.", ...ps("com.csam.icici.bank.onescore")]
+        ],
+        "Cloud & Office": [
+          ["Google Drive", "Cloud storage, file sharing & backup.", ...ps("com.google.android.apps.docs")],
+          ["Microsoft OneDrive", "Cloud storage & sync with Microsoft 365.", ...ps("com.microsoft.skydrive")],
+          ["Dropbox", "Cloud file storage & team sharing.", ...ps("com.dropbox.android")],
+          ["iCloud", "Apple cloud storage, photos & device backup.", ...web("https://www.icloud.com/")],
+          ["Mega", "Encrypted cloud storage with file links.", ...ps("mega.privacy.android.app")],
+          ["Terabox", "Large cloud storage & media backup.", ...ps("com.dubox.drive")],
+          ["Box", "Cloud content management & file sharing.", ...ps("com.box.android")],
+          ["pCloud", "Cloud storage & encrypted vault.", ...ps("com.pcloud.pcloud")],
+          ["Sync.com", "Privacy-focused cloud storage & sharing.", ...ps("com.sync.android")],
+          ["Proton Drive", "Encrypted cloud storage.", ...ps("ch.protonvpn.android")],
+          ["JioCloud", "Cloud backup & storage by Jio.", ...ps("com.jio.myjio")],
+          ["DigiBoxx", "Indian cloud storage & file sharing.", ...ps("com.digiboxx.app")],
+          ["Nextcloud", "Self-hosted cloud storage & collaboration.", ...ps("com.nextcloud.client")],
+          ["OwnCloud", "File sync & share platform.", ...web("https://owncloud.com/")],
+          ["Google Docs", "Create and edit documents online or mobile.", ...ps("com.google.android.apps.docs.editors.docs")],
+          ["Google Sheets", "Spreadsheets, formulas & data tables.", ...ps("com.google.android.apps.docs.editors.sheets")],
+          ["Google Slides", "Presentations & slide decks.", ...ps("com.google.android.apps.docs.editors.slides")],
+          ["Google Forms", "Surveys, quizzes & form responses.", ...web("https://docs.google.com/forms/")],
+          ["Microsoft Word", "Document creation & rich text editing.", ...ps("com.microsoft.office.word")],
+          ["Microsoft Excel", "Spreadsheets, charts & data analysis.", ...ps("com.microsoft.office.excel")],
+          ["Microsoft PowerPoint", "Slide presentations & visual decks.", ...ps("com.microsoft.office.powerpoint")],
+          ["Microsoft Outlook", "Email, calendar & contacts client.", ...ps("com.microsoft.office.outlook")],
+          ["Microsoft 365", "Office apps, cloud storage & collaboration.", ...ps("com.microsoft.office.officehubrow")],
+          ["WPS Office", "Docs, sheets, slides & PDF suite.", ...ps("cn.wps.moffice_eng")],
+          ["LibreOffice", "Free office suite for desktop.", ...web("https://www.libreoffice.org/")],
+          ["OpenOffice", "Free office productivity suite.", ...web("https://www.openoffice.org/")],
+          ["Polaris Office", "Documents, spreadsheets & slides app.", ...ps("com.infraware.office.link")],
+          ["Zoho Workplace", "Mail, docs, sheets & team collaboration.", ...ps("com.zoho.mail")],
+          ["Zoho Writer", "Word processor & collaborative docs.", ...ps("com.zoho.writer")],
+          ["Zoho Sheet", "Online spreadsheet editor.", ...ps("com.zoho.sheet")],
+          ["Zoho Show", "Presentation creation & slides.", ...ps("com.zoho.show")],
+          ["Zoho Mail", "Business & personal email app.", ...ps("com.zoho.mail")],
+          ["Gmail", "Email client with search, labels & spam filter.", ...ps("com.google.android.gm")],
+          ["Proton Mail", "Encrypted email service.", ...ps("ch.protonmail.android")],
+          ["Thunderbird", "Free desktop email client.", ...web("https://www.thunderbird.net/")],
+          ["Apple Pages", "Document creation on Apple devices.", ...web("https://www.apple.com/pages/")],
+          ["Apple Numbers", "Spreadsheets on Apple devices.", ...web("https://www.apple.com/numbers/")],
+          ["Apple Keynote", "Presentations on Apple devices.", ...web("https://www.apple.com/keynote/")],
+          ["Adobe Acrobat", "PDF creation, editing & signing.", ...ps("com.adobe.reader")],
+          ["DocuSign", "Electronic signatures & agreements.", ...ps("com.docusign.ink")],
+          ["Adobe Sign", "Digital document signatures.", ...web("https://acrobat.adobe.com/sign.html")],
+          ["Smallpdf", "Online PDF tools & document conversion.", ...web("https://smallpdf.com/")],
+          ["iLovePDF", "Merge, split, compress & convert PDF files.", ...web("https://www.ilovepdf.com/")],
+          ["PDF24 Tools", "Free browser-based PDF utilities.", ...web("https://tools.pdf24.org/")],
+          ["Sejda PDF", "Online PDF editor & utility tools.", ...web("https://www.sejda.com/")],
+          ["Airtable", "Spreadsheet-database hybrid for workflows.", ...ps("com.airtable.android")],
+          ["Smartsheet", "Work execution & project sheets.", ...ps("com.smartsheet.android")],
+          ["Notion Docs", "Connected notes, wikis, tasks & docs.", ...ps("notion.id")],
+          ["Confluence", "Team documentation & project spaces.", ...ps("com.atlassian.confluence.server")],
+          ["Dropbox Paper", "Collaborative docs & project notes.", ...web("https://paper.dropbox.com/")]
+        ],
+        "Sarkari / Government": [
+          ["DigiLocker", "Digital wallet for official Indian documents.", ...ps("com.digilocker.android")],
+          ["mParivahan", "Virtual RC, driving license & transport services.", ...ps("com.nic.mparivahan")],
+          ["UMANG", "Unified mobile app for Indian government services.", ...ps("in.gov.umang.negd.g2c")],
+          ["MyGov", "Citizen engagement & government initiatives.", ...ps("in.gov.mygov.mobile")],
+          ["mAadhaar", "Digital Aadhaar profile & UIDAI services.", ...ps("in.gov.uidai.mAadhaarPlus")],
+          ["IRCTC Rail Connect", "Indian Railways ticket booking & PNR status.", ...ps("cris.org.in.prs.ima")],
+          ["NTES", "National Train Enquiry System live train status.", ...ps("in.indianrail.thinkrite.ntes")],
+          ["BHIM", "UPI payments app.", ...ps("in.org.npci.upiapp")],
+          ["Income Tax e-Filing", "Indian income tax portal & e-filing services.", ...web("https://www.incometax.gov.in/")],
+          ["EPFO Member Portal", "Provident fund member services & passbook.", ...web("https://unifiedportal-mem.epfindia.gov.in/")],
+          ["Voter Helpline", "Election & voter services app.", ...ps("com.eci.citizen")],
+          ["cVIGIL", "Report election code violations with location.", ...ps("in.nic.eci.cvigil")],
+          ["Saksham ECI", "Accessibility & election assistance app.", ...ps("in.nic.eci.saksham")],
+          ["KYC ECI", "Know your candidate & election details.", ...ps("in.nic.eci.kyc")],
+          ["Suvidha Candidate", "Election permission & nomination portal.", ...web("https://suvidha.eci.gov.in/")],
+          ["mPassport Seva", "Passport services & application status.", ...ps("gov.passport.mpassportseva")],
+          ["Swachhata-MoHUA", "Civic cleanliness & grievance reporting.", ...ps("com.ichangemycity.swachhbharat")],
+          ["PM Kisan", "PM-KISAN farmer support portal & updates.", ...web("https://pmkisan.gov.in/")],
+          ["Kisan Suvidha", "Agriculture advisories, weather & mandi info.", ...ps("in.gov.agricoop.kisan_suvidha")],
+          ["Meghdoot", "Agromet weather advisories for farmers.", ...ps("com.iitm.meghdoot")],
+          ["Damini", "Lightning alerts & safety notifications.", ...ps("com.lightening.live.damini")],
+          ["Mausam IMD", "India Meteorological Department weather & alerts.", ...ps("com.imd.mausam")],
+          ["Sachet NDMA", "Disaster alerts & emergency warnings.", ...ps("com.ndma.sachet")],
+          ["112 India", "Emergency response support system.", ...ps("in.gov.emergency112.app")],
+          ["Sanchar Saathi", "Mobile connection & device safety portal.", ...web("https://www.sancharsaathi.gov.in/")],
+          ["TRAI MySpeed", "Mobile data speed & coverage measurement.", ...ps("com.trai.myspeed")],
+          ["TRAI DND", "Do Not Disturb preferences & spam reporting.", ...ps("com.trai.dnd")],
+          ["National Scholarship", "Scholarships portal for students.", ...web("https://scholarships.gov.in/")],
+          ["SWAYAM", "Online courses & educational learning portal.", ...web("https://swayam.gov.in/")],
+          ["DIKSHA", "Digital infrastructure for school learning.", ...ps("in.gov.ncert.diksha")],
+          ["ePathshala", "NCERT textbooks & learning resources.", ...ps("com.ciet.epathshala")],
+          ["NTA Abhyas", "Practice tests for competitive exam aspirants.", ...ps("com.nta.abhyas")],
+          ["Sandes", "Government instant messaging app.", ...ps("in.nic.sandes")],
+          ["GeM", "Government e-Marketplace procurement portal.", ...web("https://gem.gov.in/")],
+          ["e-Courts Services", "Case status & court services portal.", ...ps("in.gov.ecourts.eCourtsServices")],
+          ["Jansamarth", "Credit-linked government schemes portal.", ...web("https://www.jansamarth.in/")],
+          ["Udyam Registration", "MSME registration & enterprise portal.", ...web("https://udyamregistration.gov.in/")],
+          ["e-Shram", "Unorganized worker registration portal.", ...web("https://eshram.gov.in/")],
+          ["DigiYatra", "Biometric airport entry & boarding flow.", ...ps("com.digiyatra.digiyatra")],
+          ["Parivahan Sewa", "Transport & vehicle services portal.", ...web("https://parivahan.gov.in/")],
+          ["National Career Service", "Employment & job matching portal.", ...web("https://www.ncs.gov.in/")],
+          ["Bharat BillPay", "Unified utility bill payment system.", ...web("https://www.bharatbillpay.com/")],
+          ["Ayushman Bharat", "Digital health & healthcare scheme portal.", ...web("https://abdm.gov.in/")],
+          ["eSanjeevani", "National telemedicine consultation service.", ...web("https://esanjeevani.mohfw.gov.in/")],
+          ["MyScheme", "Discover eligible government schemes.", ...web("https://www.myscheme.gov.in/")],
+          ["RBI Sachet", "Check unauthorized schemes & financial alerts.", ...web("https://sachet.rbi.org.in/")],
+          ["Cyber Crime Portal", "Report online cyber incidents officially.", ...web("https://cybercrime.gov.in/")],
+          ["RTI Online", "File Right to Information requests online.", ...web("https://rtionline.gov.in/")],
+          ["CPGRAMS", "Public grievance redressal portal.", ...web("https://pgportal.gov.in/")],
+          ["Health Portal", "Official public health portal.", ...web("https://www.mohfw.gov.in/")]
+        ],
+        "Health & Fitness": [
+          ["HealthifyMe", "Nutrition, calorie tracking & fitness coaching.", ...ps("com.healthifyme.basic")],
+          ["MyFitnessPal", "Food diary, macro & calorie tracker.", ...ps("com.myfitnesspal.android")],
+          ["Cult.fit", "Workouts, fitness centers & wellness classes.", ...ps("fit.cure.android")],
+          ["Strava", "Running, cycling & workout GPS tracking.", ...ps("com.strava")],
+          ["Nike Run Club", "Guided runs, pace tracking & training plans.", ...ps("com.nike.plusgps")],
+          ["Nike Training Club", "Strength, yoga & mobility workouts.", ...ps("com.nike.ntc")],
+          ["Adidas Running", "Track runs, walks & fitness activities.", ...ps("com.runtastic.android")],
+          ["Google Fit", "Activity, heart points & wellness tracking.", ...ps("com.google.android.apps.fitness")],
+          ["Samsung Health", "Steps, sleep, workouts & health metrics.", ...ps("com.sec.android.app.shealth")],
+          ["Apple Health", "Health records, activity & wellness hub.", ...web("https://www.apple.com/health/")],
+          ["Fitbit", "Activity, heart rate & sleep tracking.", ...ps("com.fitbit.FitbitMobile")],
+          ["Garmin Connect", "Fitness, training & wearable metrics.", ...ps("com.garmin.android.apps.connectmobile")],
+          ["Zepp Life", "Fitness band & activity companion.", ...ps("com.xiaomi.hm.health")],
+          ["NoiseFit", "Smartwatch health & workout tracking.", ...ps("com.noisefit.app")],
+          ["boAt Crest", "Wearable health, sleep & workout tracking.", ...ps("com.boatcrest.app")],
+          ["Fire-Boltt", "Smartwatch activity & health app.", ...ps("com.fireboltt.app")],
+          ["Home Workout", "Daily bodyweight workout routines.", ...ps("homeworkout.homeworkouts.noequipment")],
+          ["30 Day Fitness", "Structured daily fitness routines.", ...ps("com.popularapp.thirtydayfitnesschallenge")],
+          ["Lose Weight App", "Weight loss workouts & daily tracking.", ...ps("loseweightapp.weightloss.workout.fitness")],
+          ["Six Pack Workout", "Core & ab workout routines.", ...ps("sixpack.sixpackabs.absworkout")],
+          ["Freeletics", "AI fitness coaching & bodyweight workouts.", ...ps("com.freeletics.lite")],
+          ["Centr", "Workouts, meal plans & mindfulness.", ...ps("com.centr.app")],
+          ["Jefit", "Gym workout planner & exercise log.", ...ps("je.fit.android")],
+          ["Strong Tracker", "Strength training & weight lifting log.", ...ps("io.strongapp.strong")],
+          ["Hevy", "Gym workout & lifting log tracker.", ...ps("com.hevygym")],
+          ["Fitbod", "Personalized strength workout routines.", ...ps("com.fitbod.fitbod")],
+          ["Seven", "7-minute high-intensity workouts.", ...ps("io.perigee.seven")],
+          ["Asana Rebel", "Yoga-inspired fitness & workouts.", ...ps("com.asanarebel.asanarebel")],
+          ["Daily Yoga", "Guided yoga sessions & stretching.", ...ps("com.dailyyoga.inc")],
+          ["Down Dog", "Customizable yoga, HIIT & barre sessions.", ...ps("com.downdogapp")],
+          ["Headspace", "Meditation, mindfulness & stress relief.", ...ps("com.getsomeheadspace.android")],
+          ["Calm", "Sleep stories, breathing & relaxation.", ...ps("com.calm.android")],
+          ["Medito", "Free guided meditation & mindfulness app.", ...ps("meditohq.medito")],
+          ["Insight Timer", "Guided meditations, talks & ambient audio.", ...ps("com.spottech.insighttimer")],
+          ["BetterMe", "Home workouts, pilates & wellness.", ...ps("com.betterme.health")],
+          ["Flo", "Cycle tracking, health insights & symptoms.", ...ps("org.iggymedia.periodtracker")],
+          ["Clue", "Cycle & health tracking app.", ...ps("com.clue.android")],
+          ["Maya", "Period & wellness tracking app.", ...ps("com.maya.android")],
+          ["Sleep Cycle", "Sleep tracking, smart alarm & sleep sounds.", ...ps("com.northcube.sleepcycle")],
+          ["Water Reminder", "Daily water intake tracker & reminders.", ...ps("com.northghost.hydromania")],
+          ["Plant Nanny", "Water intake & virtual plant care.", ...ps("com.fourdesire.plantnanny")],
+          ["Practo", "Doctor appointments & health consultations.", ...ps("com.practo.fabric")],
+          ["Tata 1mg", "Medicines, lab tests & healthcare.", ...ps("com.aranoah.healthkart.plus")],
+          ["PharmEasy", "Online pharmacy & diagnostic tests.", ...ps("com.phonepe.business.pharmeasy.customer")],
+          ["Apollo 24|7", "Pharmacy delivery & doctor consultations.", ...ps("com.apollo.patientapp")],
+          ["Netmeds", "Online pharmacy & health products.", ...ps("com.netmeds.app")],
+          ["MedPlus Mart", "Pharmacy & healthcare store.", ...ps("com.medplus.mobile.android")],
+          ["Truemeds", "Medicines & healthcare delivery.", ...ps("com.truemeds.consumer")],
+          ["Bajaj Health", "Health plans, doctors & lab tests.", ...ps("com.bajajfinserv.health")],
+          ["Lybrate", "Online doctor consultations & health Q&A.", ...ps("com.lybrate.patient")]
+        ]
+      };
+
+      function safeUrl(raw) {
+        const val = String(raw || "").trim();
+        if (!val) return "https://www.google.com/";
+        try {
+          const parsed = new URL(/^https?:\/\//i.test(val) ? val : `https://${val}`);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+            return parsed.href;
+          }
+        } catch (_e) {}
+        return "https://www.google.com/";
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function buildBuiltinTools() {
+        const list = [];
+        CATEGORIES.forEach((category) => {
+          const rawItems = Array.isArray(CATALOG_DATA[category]) ? CATALOG_DATA[category].slice(0, 50) : [];
+          while (rawItems.length < 50) {
+            const n = rawItems.length + 1;
+            rawItems.push([`${category} Tool ${n}`, `${category} utility on AlltoolME.`, ...web("https://www.google.com/")]);
+          }
+          rawItems.forEach(([name, desc, source, url], idx) => {
+            const slug = String(name).toLowerCase().replace(/[^a-z0-9]+/g, "_");
+            list.push({
+              id: `builtin_${slug}_${idx}`,
+              name,
+              category,
+              desc,
+              source: source === "official" ? "official" : "playstore",
+              url: safeUrl(url),
+              isCustom: false
+            });
+          });
+        });
+        return list;
+      }
+
+      const BUILTIN_TOOLS = buildBuiltinTools();
+
+      // Safe storage helpers
+      const SHARED_STORAGE_KEY = "alltoolme_shared_custom_tools_v2";
+      const LEGACY_CUSTOM_KEY = "alltoolme_custom_v1";
+      const PROFILE_STORAGE_KEY = "alltoolme_contributor_profile_v1";
+      const FAVS_STORAGE_KEY = "alltoolme_saved_ids_v1";
+      const SETTINGS_STORAGE_KEY = "alltoolme_settings_v1";
+
+      let channel = null;
+      try {
+        if ("BroadcastChannel" in window) {
+          channel = new BroadcastChannel("alltoolme_catalog_sync_v2");
+        }
+      } catch (_e) {
+        channel = null;
+      }
+
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_e) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (_e) {}
+      }
+
+      function readWindowNameTools() {
+        try {
+          const winStr = String(window.name || "");
+          const startTag = "ALLTOOLME_TOOLS_JSON:";
+          const endTag = ":END_ALLTOOLME_TOOLS";
+          const i = winStr.indexOf(startTag);
+          if (i === -1) return [];
+          const rest = winStr.slice(i + startTag.length);
+          const j = rest.indexOf(endTag);
+          const jsonStr = j === -1 ? rest : rest.slice(0, j);
+          const parsed = JSON.parse(jsonStr);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function writeWindowNameTools(list) {
+        try {
+          const startTag = "ALLTOOLME_TOOLS_JSON:";
+          const endTag = ":END_ALLTOOLME_TOOLS";
+          const block = `${startTag}${JSON.stringify(list)}${endTag}`;
+          const current = String(window.name || "");
+          const i = current.indexOf(startTag);
+          if (i === -1) {
+            window.name = `${current}${block}`;
+          } else {
+            const after = current.slice(i + startTag.length);
+            const j = after.indexOf(endTag);
+            const tail = j === -1 ? "" : after.slice(j + endTag.length);
+            window.name = `${current.slice(0, i)}${block}${tail}`;
+          }
+        } catch (_e) {}
+      }
+
+      function sanitizeCustomList(arr) {
+        if (!Array.isArray(arr)) return [];
+        const seen = new Set();
+        const clean = [];
+        arr.forEach((item, idx) => {
+          if (!item || typeof item !== "object") return;
+          const name = String(item.name || "").trim();
+          if (!name) return;
+          const cat = CATEGORIES.includes(item.category) ? item.category : "Utilities";
+          const source = item.source === "official" ? "official" : "playstore";
+          const url = safeUrl(item.url);
+          const desc = String(item.desc || "").trim() || `${name} listed on AlltoolME.`;
+          const id = String(item.id || `custom_${idx}_${name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`);
+          const dedupKey = `${name.toLowerCase()}|${url.toLowerCase()}`;
+          if (seen.has(dedupKey)) return;
+          seen.add(dedupKey);
+          clean.push({
+            id,
+            name,
+            category: cat,
+            desc,
+            source,
+            url,
+            submittedByName: String(item.submittedByName || "").trim(),
+            submittedByCity: String(item.submittedByCity || "").trim(),
+            submittedByGmail: String(item.submittedByGmail || "").trim(),
+            isCustom: true
+          });
+        });
+        return clean;
+      }
+
+      function loadCustomTools() {
+        const primary = readStorage(SHARED_STORAGE_KEY, []);
+        const legacy = readStorage(LEGACY_CUSTOM_KEY, []);
+        const fromWin = readWindowNameTools();
+        return sanitizeCustomList([...primary, ...legacy, ...fromWin]);
+      }
+
+      let customTools = loadCustomTools();
+
+      function getCatalog() {
+        return [...customTools, ...BUILTIN_TOOLS];
+      }
+
+      function persistCustomTools(broadcast = true) {
+        customTools = sanitizeCustomList(customTools);
+        writeStorage(SHARED_STORAGE_KEY, customTools);
+        writeStorage(LEGACY_CUSTOM_KEY, customTools);
+        writeWindowNameTools(customTools);
+        if (broadcast && channel) {
+          try {
+            channel.postMessage({ type: "CUSTOM_TOOLS_UPDATED", items: customTools });
+          } catch (_e) {}
+        }
+      }
+
+      // Application State
+      const savedSettings = readStorage(SETTINGS_STORAGE_KEY, {});
+      const state = {
+        category: "All",
+        query: "",
+        favorites: Array.isArray(readStorage(FAVS_STORAGE_KEY, [])) ? readStorage(FAVS_STORAGE_KEY, []) : [],
+        profile: readStorage(PROFILE_STORAGE_KEY, null),
+        editingProfile: false,
+        aiLang: "en",
+        aiTool: null,
+        launcherUrl: "",
+        settings: {
+          compact: Boolean(savedSettings.compact),
+          showSourceLabels: savedSettings.showSourceLabels !== false,
+          ownerGmail: String(savedSettings.ownerGmail || ALLTOOLME_OWNER_GMAIL).trim() || ALLTOOLME_OWNER_GMAIL
+        }
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        try {
+          const wrap = document.getElementById("toastBanner");
+          const txt = document.getElementById("toastText");
+          if (!wrap || !txt) return;
+          txt.textContent = String(msg || "Done");
+          wrap.classList.remove("hidden");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            wrap.classList.add("hidden");
+          }, 2400);
+        } catch (_e) {}
+      }
+
+      function saveSettings() {
+        writeStorage(SETTINGS_STORAGE_KEY, state.settings);
+        applySettingsToBody();
+      }
+
+      function applySettingsToBody() {
+        try {
+          document.body.classList.toggle("compact-cards", Boolean(state.settings.compact));
+          document.body.classList.toggle("hide-source-labels", !state.settings.showSourceLabels);
+
+          const compactBtn = document.getElementById("toggleCompactBtn");
+          if (compactBtn) {
+            compactBtn.textContent = state.settings.compact ? "On" : "Off";
+            compactBtn.classList.toggle("yellow", Boolean(state.settings.compact));
+          }
+          const srcBtn = document.getElementById("toggleSourceLabelsBtn");
+          if (srcBtn) {
+            srcBtn.textContent = state.settings.showSourceLabels ? "On" : "Off";
+            srcBtn.classList.toggle("yellow", Boolean(state.settings.showSourceLabels));
+          }
+          const ownerInp = document.getElementById("ownerGmailInput");
+          if (ownerInp && document.activeElement !== ownerInp) {
+            ownerInp.value = state.settings.ownerGmail;
+          }
+        } catch (_e) {}
+      }
+
+      // =====================================================================
+      // TYPO-TOLERANT SEARCH & RANKING ("1/alltoolme" on #1 result)
+      // =====================================================================
+      function editDistance(a, b) {
+        if (a === b) return 0;
+        const m = a.length;
+        const n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        if (Math.abs(m - n) > 2) return 3;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + cost
+            );
+          }
+        }
+        return dp[m][n];
+      }
+
+      function scoreTool(tool, qLower) {
+        const name = tool.name.toLowerCase();
+        const cat = tool.category.toLowerCase();
+        const desc = tool.desc.toLowerCase();
+        const words = name.split(/[^a-z0-9]+/).filter(Boolean);
+
+        if (name === qLower) return 1000;
+        if (name.startsWith(qLower)) return 850 - Math.min(80, name.length - qLower.length);
+        if (words.some((w) => w.startsWith(qLower))) return 720;
+        if (name.includes(qLower)) return 620;
+        if (cat.includes(qLower)) return 460;
+        if (desc.includes(qLower)) return 320;
+
+        // Typo tolerance against name and words
+        const maxDist = qLower.length <= 4 ? 1 : 2;
+        const nameDist = editDistance(name.slice(0, Math.max(qLower.length, 4)), qLower);
+        if (nameDist <= maxDist) {
+          return 500 - nameDist * 90;
+        }
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          const d = editDistance(w.slice(0, qLower.length + 1), qLower);
+          if (d <= maxDist) {
+            return 440 - d * 85;
+          }
+        }
+        return 0;
+      }
+
+      function getFilteredTools() {
+        const catalog = getCatalog();
+        const q = String(state.query || "").trim().toLowerCase();
+        let base = catalog;
+
+        if (state.category === "Saved") {
+          const favSet = new Set(state.favorites);
+          base = catalog.filter((t) => favSet.has(t.id));
+        } else if (state.category !== "All") {
+          base = catalog.filter((t) => t.category === state.category);
+        }
+
+        if (!q) {
+          return { items: base, isSearch: false };
+        }
+
+        const scored = [];
+        for (let i = 0; i < base.length; i++) {
+          const item = base[i];
+          const s = scoreTool(item, q);
+          if (s > 0) {
+            scored.push({ item, score: s, idx: i });
+          }
+        }
+        scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
+        return { items: scored.map((entry) => entry.item), isSearch: true };
+      }
+
+      // =====================================================================
+      // RENDERING
+      // =====================================================================
+      function renderChips() {
+        const wrap = document.getElementById("categoryChips");
+        if (!wrap) return;
+        const allChips = ["All", "Saved", ...CATEGORIES];
+        wrap.innerHTML = allChips
+          .map((cat) => {
+            const active = state.category === cat ? "active" : "";
+            return `<button type="button" data-chip="${escapeHtml(cat)}" class="chip ${active}">${escapeHtml(cat)}</button>`;
+          })
+          .join("");
+      }
+
+      function renderTools() {
+        try {
+          const catalog = getCatalog();
+          const totalCount = catalog.length;
+          const { items, isSearch } = getFilteredTools();
+          const shownCount = items.length;
+
+          const showingEl = document.getElementById("showingCounter");
+          if (showingEl) {
+            showingEl.textContent = `Showing ${shownCount} of ${totalCount} tools`;
+          }
+
+          const savedBadge = document.getElementById("savedBadgeCount");
+          if (savedBadge) {
+            savedBadge.textContent = String(state.favorites.length);
+          }
+
+          const headingEl = document.getElementById("sectionHeading");
+          const pillEl = document.getElementById("sectionPill");
+          if (headingEl) {
+            if (isSearch) headingEl.textContent = `Search: "${state.query.trim()}"`;
+            else if (state.category === "Saved") headingEl.textContent = "Saved Tools";
+            else if (state.category === "All") headingEl.textContent = "All Tools";
+            else headingEl.textContent = state.category;
+          }
+          if (pillEl) {
+            pillEl.textContent = `${shownCount} ${shownCount === 1 ? "tool" : "tools"}`;
+          }
+
+          const container = document.getElementById("toolsContainer");
+          const emptyBox = document.getElementById("emptyBox");
+          if (!container || !emptyBox) return;
+
+          if (!shownCount) {
+            container.innerHTML = "";
+            emptyBox.style.display = "block";
+            return;
+          }
+
+          emptyBox.style.display = "none";
+          const favSet = new Set(state.favorites);
+
+          container.innerHTML = items
+            .map((tool, index) => {
+              const isTopRanked = isSearch && index === 0;
+              const isFav = favSet.has(tool.id);
+              const isPs = tool.source === "playstore";
+              const sourceLabel = isPs ? "Play Store" : "Official Web";
+              const ctaText = isPs ? "Get on Play Store" : "Get on Official Web";
+              const ctaClass = isPs ? "playstore" : "official";
+
+              return `
+                <article class="tool-card ${isTopRanked ? "top-match" : ""}">
+                  <div>
+                    <div class="tool-card-head">
+                      <div class="badge-group">
+                        ${isTopRanked ? `<span class="badge-rank">1/alltoolme</span>` : ""}
+                        <span class="badge-cat">${escapeHtml(tool.category)}</span>
+                        ${tool.isCustom ? `<span class="badge-custom">Community</span>` : ""}
+                      </div>
+                      <button
+                        type="button"
+                        data-fav-id="${escapeHtml(tool.id)}"
+                        class="fav-toggle ${isFav ? "active" : ""}"
+                        aria-label="${isFav ? "Remove from saved" : "Save tool"}"
+                        title="${isFav ? "Saved" : "Save"}"
+                      >${isFav ? "♥" : "♡"}</button>
+                    </div>
+                    <h3 class="tool-name">${escapeHtml(tool.name)}</h3>
+                    <p class="tool-desc">${escapeHtml(tool.desc)}</p>
+                    <p class="tool-source">${escapeHtml(sourceLabel)}</p>
+                  </div>
+                  <div class="tool-footer">
+                    <button
+                      type="button"
+                      data-launch-id="${escapeHtml(tool.id)}"
+                      class="launch-btn ${ctaClass}"
+                    >${escapeHtml(ctaText)}</button>
+                    <button
+                      type="button"
+                      data-ai-id="${escapeHtml(tool.id)}"
+                      class="ai-info-btn"
+                    >AI Info</button>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        } catch (err) {
+          console.error("Render error:", err);
+        }
+      }
+
+      // =====================================================================
+      // LINK LAUNCHER (Prevents "Links can't be opened here" in WebViews)
+      // =====================================================================
+      function openLauncher(tool) {
+        try {
+          const modal = document.getElementById("launcherModal");
+          const badge = document.getElementById("launcherSourceBadge");
+          const title = document.getElementById("launcherTitle");
+          const urlBox = document.getElementById("launcherUrlDisplay");
+          const frame = document.getElementById("launcherIframe");
+          if (!modal || !tool) return;
+
+          state.launcherUrl = safeUrl(tool.url);
+          if (badge) badge.textContent = tool.source === "playstore" ? "Play Store" : "Official Web";
+          if (title) title.textContent = tool.name;
+          if (urlBox) urlBox.textContent = state.launcherUrl;
+          if (frame) frame.removeAttribute("src");
+
+          modal.classList.remove("hidden");
+        } catch (_e) {}
+      }
+
+      function closeLauncher() {
+        try {
+          const modal = document.getElementById("launcherModal");
+          const frame = document.getElementById("launcherIframe");
+          if (frame) frame.removeAttribute("src");
+          if (modal) modal.classList.add("hidden");
+        } catch (_e) {}
+      }
+
+      function launchUrlSafely(url) {
+        const clean = safeUrl(url);
+        try {
+          const win = window.open(clean, "_blank", "noopener,noreferrer");
+          if (!win) {
+            window.location.assign(clean);
+          }
+        } catch (_e) {
+          try {
+            window.location.href = clean;
+          } catch (__e) {
+            showToast("Copy link to open in browser");
+          }
+        }
+      }
+
+      function copyToClipboard(text, message) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = String(text || "");
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (message) showToast(message);
+        } catch (_e) {
+          showToast("Could not copy automatically");
+        }
+      }
+
+      // =====================================================================
+      // SHARE MODAL (3 Options Only: WhatsApp, Telegram, Instagram)
+      // =====================================================================
+      function getShareMessage() {
+        return `Check out AlltoolME - All Tool One Place (750+ tools & apps): ${window.location.href}`;
+      }
+
+      function openShareModal() {
+        const fb = document.getElementById("shareFeedback");
+        if (fb) fb.textContent = "";
+        document.getElementById("shareModal")?.classList.remove("hidden");
+      }
+
+      function closeShareModal() {
+        document.getElementById("shareModal")?.classList.add("hidden");
+      }
+
+      function shareToWhatsApp() {
+        const url = `https://wa.me/?text=${encodeURIComponent(getShareMessage())}`;
+        const fb = document.getElementById("shareFeedback");
+        if (fb) fb.textContent = "Opening WhatsApp...";
+        launchUrlSafely(url);
+      }
+
+      function shareToTelegram() {
+        const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent("AlltoolME - All Tool One Place")}`;
+        const fb = document.getElementById("shareFeedback");
+        if (fb) fb.textContent = "Opening Telegram...";
+        launchUrlSafely(url);
+      }
+
+      function shareToInstagram() {
+        copyToClipboard(getShareMessage(), "");
+        const fb = document.getElementById("shareFeedback");
+        if (fb) fb.textContent = "Share message copied — opening Instagram...";
+        launchUrlSafely("https://www.instagram.com/");
+      }
+
+      // =====================================================================
+      // ADD APP WITH PROFILE GATE (Name + City + Gmail) & UNLIMITED ADDITIONS
+      // =====================================================================
+      function hasCompleteProfile(prof) {
+        if (!prof || typeof prof !== "object") return false;
+        const name = String(prof.name || "").trim();
+        const city = String(prof.city || "").trim();
+        const gmail = String(prof.gmail || "").trim();
+        return Boolean(name && city && /^[^\s@]+@gmail\.com$/i.test(gmail));
+      }
+
+      function populateCategorySelect() {
+        const sel = document.getElementById("toolCategorySelect");
+        if (!sel) return;
+        sel.innerHTML = CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        if (CATEGORIES.includes(state.category)) {
+          sel.value = state.category;
+        }
+      }
+
+      function syncAddAppProfileUI() {
+        const unlocked = hasCompleteProfile(state.profile) && !state.editingProfile;
+        const gateBox = document.getElementById("profileGateBox");
+        const unlockedBar = document.getElementById("profileUnlockedBar");
+        const summaryText = document.getElementById("profileSummaryText");
+        const nameInp = document.getElementById("profileNameInput");
+        const cityInp = document.getElementById("profileCityInput");
+        const gmailInp = document.getElementById("profileGmailInput");
+
+        if (state.profile && nameInp && cityInp && gmailInp) {
+          if (!nameInp.value) nameInp.value = state.profile.name || "";
+          if (!cityInp.value) cityInp.value = state.profile.city || "";
+          if (!gmailInp.value) gmailInp.value = state.profile.gmail || "";
+        }
+
+        if (gateBox) gateBox.style.display = unlocked ? "none" : "block";
+        if (unlockedBar) unlockedBar.style.display = unlocked ? "flex" : "none";
+        if (summaryText && state.profile) {
+          summaryText.textContent = ` ${state.profile.name} (${state.profile.city}) • ${state.profile.gmail}`;
+        }
+
+        const formFields = ["toolNameInput", "toolCategorySelect", "toolSourceSelect", "toolUrlInput", "toolDescInput", "publishAppBtn", "sendMailtoBtn"];
+        formFields.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.disabled = !unlocked;
+            el.style.opacity = unlocked ? "1" : "0.55";
+          }
+        });
+      }
+
+      function openAddModal() {
+        populateCategorySelect();
+        const pErr = document.getElementById("profileError");
+        const aErr = document.getElementById("addAppError");
+        if (pErr) pErr.style.display = "none";
+        if (aErr) aErr.style.display = "none";
+        state.editingProfile = false;
+        syncAddAppProfileUI();
+        document.getElementById("addAppModal")?.classList.remove("hidden");
+      }
+
+      function closeAddModal() {
+        document.getElementById("addAppModal")?.classList.add("hidden");
+      }
+
+      function handleSaveProfile() {
+        const name = (document.getElementById("profileNameInput")?.value || "").trim();
+        const city = (document.getElementById("profileCityInput")?.value || "").trim();
+        const gmail = (document.getElementById("profileGmailInput")?.value || "").trim();
+        const errEl = document.getElementById("profileError");
+
+        if (!name || !city) {
+          if (errEl) {
+            errEl.textContent = "Please enter both your Full Name and City.";
+            errEl.style.display = "block";
+          }
+          return;
+        }
+        if (!/^[^\s@]+@gmail\.com$/i.test(gmail)) {
+          if (errEl) {
+            errEl.textContent = "Please enter a valid @gmail.com address.";
+            errEl.style.display = "block";
+          }
+          return;
+        }
+
+        if (errEl) errEl.style.display = "none";
+        state.profile = { name, city, gmail };
+        state.editingProfile = false;
+        writeStorage(PROFILE_STORAGE_KEY, state.profile);
+        syncAddAppProfileUI();
+        showToast("Profile saved — unlimited Add App unlocked!");
+      }
+
+      function buildSubmissionMailtoLink() {
+        const owner = String(state.settings.ownerGmail || ALLTOOLME_OWNER_GMAIL).trim() || ALLTOOLME_OWNER_GMAIL;
+        const pName = state.profile?.name || "Contributor";
+        const pCity = state.profile?.city || "Not specified";
+        const pGmail = state.profile?.gmail || "Not specified";
+        const appName = (document.getElementById("toolNameInput")?.value || "").trim() || "(App Name)";
+        const appCat = (document.getElementById("toolCategorySelect")?.value || "Utilities").trim();
+        const appSource = document.getElementById("toolSourceSelect")?.value === "official" ? "Official Web" : "Play Store";
+        const appUrl = (document.getElementById("toolUrlInput")?.value || "").trim() || "https://";
+        const appDesc = (document.getElementById("toolDescInput")?.value || "").trim() || "(Description)";
+
+        const subject = `AlltoolME Tool Submission: ${appName}`;
+        const body = [
+          "New Tool Submission for AlltoolME",
+          "--------------------------------",
+          `Contributor Name: ${pName}`,
+          `Contributor City: ${pCity}`,
+          `Contributor Gmail: ${pGmail}`,
+          "",
+          `Tool Name: ${appName}`,
+          `Category: ${appCat}`,
+          `Source Type: ${appSource}`,
+          `Link URL: ${appUrl}`,
+          `Description: ${appDesc}`
+        ].join("\n");
+
+        return `mailto:${encodeURIComponent(owner)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+
+      // =====================================================================
+      // 9:16 AI ASSISTANT MODAL
+      // =====================================================================
+      function appendAiMessage(sender, html) {
+        const box = document.getElementById("aiChatBox");
+        if (!box) return;
+        const div = document.createElement("div");
+        div.className = sender === "user" ? "bubble-user" : "bubble-bot";
+        div.innerHTML = html;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function generateAiReply(question, tool) {
+        const q = String(question || "").toLowerCase();
+        const hi = state.aiLang === "hi";
+        const target =
+          tool ||
+          getCatalog().find((t) => q.includes(t.name.toLowerCase())) ||
+          getCatalog()[0];
+
+        if (!target) {
+          return hi
+            ? "किसी भी टूल या ऐप का नाम लिखें, मैं तुरंत जानकारी दूंगा।"
+            : "Ask about any tool or app in AlltoolME and I will help right away.";
+        }
+
+        const srcText = target.source === "playstore" ? "Play Store" : "Official Web";
+
+        if (q.includes("safe") || q.includes("सुरक्षित")) {
+          return hi
+            ? `<strong>${escapeHtml(target.name)}</strong> (${escapeHtml(target.category)}) को केवल आधिकारिक <strong>${escapeHtml(srcText)}</strong> लिंक से ही खोलें या डाउनलोड करें।`
+            : `Always access <strong>${escapeHtml(target.name)}</strong> (${escapeHtml(target.category)}) through its official <strong>${escapeHtml(srcText)}</strong> link.`;
+        }
+
+        if (q.includes("play store") || q.includes("web") || q.includes("कहाँ")) {
+          return hi
+            ? `<strong>${escapeHtml(target.name)}</strong> का स्रोत <strong>${escapeHtml(srcText)}</strong> है। कार्ड के बटन पर क्लिक करके लिंक खोलें।`
+            : `<strong>${escapeHtml(target.name)}</strong> is listed under <strong>${escapeHtml(srcText)}</strong>. Tap the main card button to open the link launcher.`;
+        }
+
+        if (q.includes("how") || q.includes("use") || q.includes("कैसे")) {
+          return hi
+            ? `<strong>${escapeHtml(target.name)}</strong> (${escapeHtml(target.category)}) का उपयोग करने के लिए कार्ड पर <strong>${escapeHtml(srcText)}</strong> बटन दबाएं। विवरण: ${escapeHtml(target.desc)}`
+            : `To use <strong>${escapeHtml(target.name)}</strong>, tap its <strong>${escapeHtml(srcText)}</strong> button on the card. Summary: ${escapeHtml(target.desc)}`;
+        }
+
+        return hi
+          ? `<strong>${escapeHtml(target.name)}</strong> (${escapeHtml(target.category)}): ${escapeHtml(target.desc)}<br>स्रोत: <strong>${escapeHtml(srcText)}</strong>`
+          : `<strong>${escapeHtml(target.name)}</strong> (${escapeHtml(target.category)}): ${escapeHtml(target.desc)}<br>Source: <strong>${escapeHtml(srcText)}</strong>`;
+      }
+
+      function openAiModal(toolId) {
+        const found = toolId ? getCatalog().find((t) => t.id === toolId) || null : null;
+        state.aiTool = found;
+
+        const titleEl = document.getElementById("aiModalTitle");
+        if (titleEl) {
+          titleEl.textContent = found ? `${found.name} • AI Info` : "AlltoolME AI Assistant";
+        }
+
+        const box = document.getElementById("aiChatBox");
+        if (box) box.innerHTML = "";
+
+        if (found) {
+          appendAiMessage(
+            "bot",
+            state.aiLang === "hi"
+              ? `नमस्ते! मैं <strong>${escapeHtml(found.name)}</strong> (${escapeHtml(found.category)}) के बारे में बता सकता हूँ।<br>${escapeHtml(found.desc)}`
+              : `Hi! Ask me anything about <strong>${escapeHtml(found.name)}</strong> (${escapeHtml(found.category)}).<br>${escapeHtml(found.desc)}`
+          );
+        } else {
+          appendAiMessage(
+            "bot",
+            state.aiLang === "hi"
+              ? "नमस्ते! AlltoolME AI Assistant में आपका स्वागत है। किसी भी टूल के बारे में पूछें।"
+              : "Hi! Welcome to AlltoolME AI Assistant. Ask about any tool or category."
+          );
+        }
+
+        document.getElementById("aiModal")?.classList.remove("hidden");
+      }
+
+      function closeAiModal() {
+        state.aiTool = null;
+        document.getElementById("aiModal")?.classList.add("hidden");
+      }
+
+      // =====================================================================
+      // EVENT LISTENERS & INITIALIZATION
+      // =====================================================================
+      function bindEvents() {
+        document.getElementById("homeResetBtn")?.addEventListener("click", () => {
+          state.category = "All";
+          state.query = "";
+          const inp = document.getElementById("searchInput");
+          const clr = document.getElementById("clearSearchBtn");
+          if (inp) inp.value = "";
+          if (clr) clr.style.display = "none";
+          renderChips();
+          renderTools();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        document.getElementById("headerWaBtn")?.addEventListener("click", shareToWhatsApp);
+        document.getElementById("openShareModalBtn")?.addEventListener("click", openShareModal);
+        document.getElementById("openAddModalBtn")?.addEventListener("click", openAddModal);
+        document.getElementById("quickAddLinkBtn")?.addEventListener("click", openAddModal);
+        document.getElementById("openAiModalBtn")?.addEventListener("click", () => openAiModal(null));
+        document.getElementById("openSettingsModalBtn")?.addEventListener("click", () => {
+          applySettingsToBody();
+          document.getElementById("settingsModal")?.classList.remove("hidden");
+        });
+
+        document.getElementById("filterSavedBtn")?.addEventListener("click", () => {
+          state.category = state.category === "Saved" ? "All" : "Saved";
+          renderChips();
+          renderTools();
+        });
+
+        // Search controls
+        const searchInp = document.getElementById("searchInput");
+        const clearBtn = document.getElementById("clearSearchBtn");
+        searchInp?.addEventListener("input", (e) => {
+          state.query = e.target.value || "";
+          if (clearBtn) clearBtn.style.display = state.query.trim().length ? "inline-flex" : "none";
+          renderTools();
+        });
+        clearBtn?.addEventListener("click", () => {
+          state.query = "";
+          if (searchInp) searchInp.value = "";
+          clearBtn.style.display = "none";
+          renderTools();
+        });
+        document.getElementById("runSearchBtn")?.addEventListener("click", () => {
+          state.query = (searchInp?.value || "").trim();
+          if (clearBtn) clearBtn.style.display = state.query.length ? "inline-flex" : "none";
+          renderTools();
+        });
+
+        document.getElementById("emptyResetBtn")?.addEventListener("click", () => {
+          state.category = "All";
+          state.query = "";
+          if (searchInp) searchInp.value = "";
+          if (clearBtn) clearBtn.style.display = "none";
+          renderChips();
+          renderTools();
+        });
+
+        // Category chips
+        document.getElementById("categoryChips")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-chip]");
+          if (!btn) return;
+          state.category = btn.getAttribute("data-chip") || "All";
+          renderChips();
+          renderTools();
+        });
+
+        // Tool card actions
+        document.getElementById("toolsContainer")?.addEventListener("click", (e) => {
+          const favBtn = e.target.closest("button[data-fav-id]");
+          if (favBtn) {
+            const id = favBtn.getAttribute("data-fav-id");
+            const idx = state.favorites.indexOf(id);
+            if (idx > -1) {
+              state.favorites.splice(idx, 1);
+              showToast("Removed from Saved");
+            } else {
+              state.favorites.unshift(id);
+              showToast("Saved tool");
+            }
+            writeStorage(FAVS_STORAGE_KEY, state.favorites);
+            renderTools();
+            return;
+          }
+
+          const launchBtn = e.target.closest("button[data-launch-id]");
+          if (launchBtn) {
+            const id = launchBtn.getAttribute("data-launch-id");
+            const tool = getCatalog().find((t) => t.id === id);
+            if (tool) openLauncher(tool);
+            return;
+          }
+
+          const aiBtn = e.target.closest("button[data-ai-id]");
+          if (aiBtn) {
+            openAiModal(aiBtn.getAttribute("data-ai-id"));
+          }
+        });
+
+        // Share modal
+        document.getElementById("closeShareModalBtn")?.addEventListener("click", closeShareModal);
+        document.getElementById("shareWhatsAppBtn")?.addEventListener("click", shareToWhatsApp);
+        document.getElementById("shareTelegramBtn")?.addEventListener("click", shareToTelegram);
+        document.getElementById("shareInstagramBtn")?.addEventListener("click", shareToInstagram);
+
+        // Add App & Profile Gate
+        document.getElementById("closeAddModalBtn")?.addEventListener("click", closeAddModal);
+        document.getElementById("saveProfileBtn")?.addEventListener("click", handleSaveProfile);
+        document.getElementById("editProfileBtn")?.addEventListener("click", () => {
+          state.editingProfile = true;
+          syncAddAppProfileUI();
+        });
+
+        document.getElementById("sendMailtoBtn")?.addEventListener("click", () => {
+          if (!hasCompleteProfile(state.profile)) {
+            showToast("Save Name, City & Gmail first");
+            return;
+          }
+          const mailUrl = buildSubmissionMailtoLink();
+          showToast("Opening Gmail/Mail draft...");
+          launchUrlSafely(mailUrl);
+        });
+
+        document.getElementById("addAppForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const errEl = document.getElementById("addAppError");
+
+          if (!hasCompleteProfile(state.profile)) {
+            if (errEl) {
+              errEl.textContent = "Complete your Name, City, and Gmail profile above first.";
+              errEl.style.display = "block";
+            }
+            return;
+          }
+
+          const name = (document.getElementById("toolNameInput")?.value || "").trim();
+          const category = (document.getElementById("toolCategorySelect")?.value || "Utilities").trim();
+          const source = document.getElementById("toolSourceSelect")?.value === "official" ? "official" : "playstore";
+          const urlRaw = (document.getElementById("toolUrlInput")?.value || "").trim();
+          const desc = (document.getElementById("toolDescInput")?.value || "").trim();
+
+          if (!name || !urlRaw || !desc) {
+            if (errEl) {
+              errEl.textContent = "Please fill in App/Tool Name, URL, and Short Description.";
+              errEl.style.display = "block";
+            }
+            return;
+          }
+
+          if (errEl) errEl.style.display = "none";
+
+          const newItem = {
+            id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            name,
+            category,
+            desc,
+            source,
+            url: safeUrl(urlRaw),
+            submittedByName: state.profile.name,
+            submittedByCity: state.profile.city,
+            submittedByGmail: state.profile.gmail,
+            isCustom: true
+          };
+
+          customTools.unshift(newItem);
+          persistCustomTools(true);
+
+          state.category = "All";
+          state.query = "";
+          if (searchInp) searchInp.value = "";
+          if (clearBtn) clearBtn.style.display = "none";
+
+          document.getElementById("toolNameInput").value = "";
+          document.getElementById("toolUrlInput").value = "";
+          document.getElementById("toolDescInput").value = "";
+
+          closeAddModal();
+          renderChips();
+          renderTools();
+          showToast(`"${name}" added! Available across All, ${category} & Search.`);
+        });
+
+        // AI Assistant modal
+        document.getElementById("aiBackBtn")?.addEventListener("click", closeAiModal);
+        document.getElementById("closeAiModalBtn")?.addEventListener("click", closeAiModal);
+        document.getElementById("aiLangBtn")?.addEventListener("click", () => {
+          state.aiLang = state.aiLang === "en" ? "hi" : "en";
+          showToast(state.aiLang === "hi" ? "AI Language: Hindi" : "AI Language: English");
+          appendAiMessage(
+            "bot",
+            state.aiLang === "hi"
+              ? "अब मैं <strong>हिंदी</strong> में जवाब दूंगा।"
+              : "Switched AI responses to <strong>English</strong>."
+          );
+        });
+        document.getElementById("aiQuickChips")?.addEventListener("click", (e) => {
+          const chip = e.target.closest("button[data-q]");
+          if (!chip) return;
+          const q = chip.getAttribute("data-q") || "";
+          appendAiMessage("user", escapeHtml(q));
+          setTimeout(() => appendAiMessage("bot", generateAiReply(q, state.aiTool)), 80);
+        });
+        document.getElementById("aiChatForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const qInp = document.getElementById("aiQuestionInput");
+          const q = (qInp?.value || "").trim();
+          if (!q) return;
+          qInp.value = "";
+          appendAiMessage("user", escapeHtml(q));
+          setTimeout(() => appendAiMessage("bot", generateAiReply(q, state.aiTool)), 80);
+        });
+
+        // Launcher modal
+        document.getElementById("closeLauncherModalBtn")?.addEventListener("click", closeLauncher);
+        document.getElementById("launcherOpenBtn")?.addEventListener("click", () => {
+          if (state.launcherUrl) launchUrlSafely(state.launcherUrl);
+        });
+        document.getElementById("launcherCopyBtn")?.addEventListener("click", () => {
+          if (state.launcherUrl) copyToClipboard(state.launcherUrl, "Link copied!");
+        });
+        document.getElementById("launcherPreviewBtn")?.addEventListener("click", () => {
+          const frame = document.getElementById("launcherIframe");
+          if (!frame || !state.launcherUrl) return;
+          if (frame.getAttribute("src")) {
+            frame.removeAttribute("src");
+            showToast("Preview cleared");
+          } else {
+            frame.src = state.launcherUrl;
+            showToast("Loading preview (some sites block framing)");
+          }
+        });
+
+        // Settings modal
+        document.getElementById("closeSettingsModalBtn")?.addEventListener("click", () => {
+          document.getElementById("settingsModal")?.classList.add("hidden");
+        });
+        document.getElementById("toggleCompactBtn")?.addEventListener("click", () => {
+          state.settings.compact = !state.settings.compact;
+          saveSettings();
+          showToast(`Compact view ${state.settings.compact ? "On" : "Off"}`);
+        });
+        document.getElementById("toggleSourceLabelsBtn")?.addEventListener("click", () => {
+          state.settings.showSourceLabels = !state.settings.showSourceLabels;
+          saveSettings();
+          showToast(`Source labels ${state.settings.showSourceLabels ? "On" : "Off"}`);
+        });
+        document.getElementById("saveOwnerGmailBtn")?.addEventListener("click", () => {
+          const val = (document.getElementById("ownerGmailInput")?.value || "").trim();
+          if (!/^[^\s@]+@gmail\.com$/i.test(val)) {
+            showToast("Enter a valid @gmail.com address");
+            return;
+          }
+          state.settings.ownerGmail = val;
+          saveSettings();
+          showToast("Owner Gmail updated");
+        });
+        document.getElementById("resetCustomDataBtn")?.addEventListener("click", () => {
+          try {
+            customTools = [];
+            state.profile = null;
+            state.editingProfile = false;
+            localStorage.removeItem(SHARED_STORAGE_KEY);
+            localStorage.removeItem(LEGACY_CUSTOM_KEY);
+            localStorage.removeItem(PROFILE_STORAGE_KEY);
+            writeWindowNameTools([]);
+            syncAddAppProfileUI();
+            renderChips();
+            renderTools();
+            showToast("Saved profile & custom tools reset");
+          } catch (_e) {
+            showToast("Could not reset data");
+          }
+        });
+
+        // Backdrop close for all modals
+        ["shareModal", "addAppModal", "aiModal", "launcherModal", "settingsModal"].forEach((id) => {
+          document.getElementById(id)?.addEventListener("click", (e) => {
+            if (e.target.id === id) {
+              if (id === "launcherModal") closeLauncher();
+              else if (id === "aiModal") closeAiModal();
+              else document.getElementById(id).classList.add("hidden");
+            }
+          });
+        });
+
+        // Cross-tab & storage sync for added tools
+        window.addEventListener("storage", (e) => {
+          if (e.key === SHARED_STORAGE_KEY || e.key === LEGACY_CUSTOM_KEY) {
+            customTools = loadCustomTools();
+            renderTools();
+          }
+        });
+        if (channel) {
+          channel.addEventListener("message", (ev) => {
+            if (ev?.data?.type === "CUSTOM_TOOLS_UPDATED" && Array.isArray(ev.data.items)) {
+              customTools = sanitizeCustomList(ev.data.items);
+              writeStorage(SHARED_STORAGE_KEY, customTools);
+              writeWindowNameTools(customTools);
+              renderTools();
+            }
+          });
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        try {
+          applySettingsToBody();
+          renderChips();
+          renderTools();
+          syncAddAppProfileUI();
+          bindEvents();
+        } catch (err) {
+          console.error("AlltoolME startup error:", err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
